@@ -47,7 +47,7 @@ case "$resolver" in *:*) resolver="[$resolver]" ;; esac
 
 cat > "$out" <<CONF
 resolver ${resolver:-127.0.0.11} valid=300s ipv6=off;
-location ~ ^/api/play/(?<zg_app>[a-z0-9-]{1,64})\$ {
+location ~ ^/api/play/(?<zg_app>[a-z0-9-]+)\$ {
     limit_except GET { deny all; }
     set \$zg_tmc "$api";
     proxy_pass \$zg_tmc/api/app/v1/hotspot/play?app=\$zg_app;
