@@ -96,6 +96,7 @@ export const es: Messages = {
       'Juegos multijugador que creo por diversión y ejecuto en la plataforma de juegos de {tmc}. Cada uno muestra lo que la plataforma puede hacer: deathmatch, surf y bhop, un sandbox de física y un montón de minijuegos. Todos siguen en desarrollo.',
     tmc: 'The Modding Community',
     pickGame: 'Elige un juego',
+    builtOn: 'Creado sobre {gs}, la plataforma abierta detrás de los juegos.',
     myGoals: 'Mis objetivos',
     statGames: 'Juegos',
     statServers: 'Mis servidores',

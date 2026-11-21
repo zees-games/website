@@ -23,6 +23,7 @@ No event carries a translated label, an address, an email or typed text. A searc
 | standout | Standout Servers rankings | place, game |
 | tmc_play | Generic "Play on TMC" and TMC text links | place |
 | repo_link | GitHub links (game, maps, pack, site, org, deploy, engine) | kind, repo, place |
+| gamespice_link | The GameSpice link in the home hero | place |
 | discord, social, contact | Discord invite, social accounts, contact button (address never sent) | place, network |
 | game_card, map_preview, server_card | Cards that lead into a game, map or server | place, game, server |
 | copy_address | Copy button beside a server address | server |

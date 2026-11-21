@@ -12,6 +12,9 @@ export const SITE_URL = trim(import.meta.env.PUBLIC_SITE_URL ?? 'https://zeesgam
 /** The Modding Community, which hosts, lists and runs every game here. */
 export const TMC_URL = trim(import.meta.env.PUBLIC_TMC_URL ?? 'https://moddingcommunity.com')
 
+/** GameSpice, the open platform the games are built on. */
+export const GAMESPICE_URL = trim(import.meta.env.PUBLIC_GAMESPICE_URL ?? 'https://gamespice.net')
+
 /** Zee's Games' Discord server (an invite redirect we own, so the invite can change). */
 export const DISCORD_URL = trim(import.meta.env.PUBLIC_DISCORD_URL ?? 'https://dis.zeesgames.com')
 

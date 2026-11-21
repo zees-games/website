@@ -8,6 +8,9 @@ PUBLIC_SITE_URL=https://zeesgames.com
 # links point here.
 PUBLIC_TMC_URL=https://moddingcommunity.com
 # The Discord invite every Discord link points at.
+PUBLIC_GAMESPICE_URL=https://gamespice.net
+# GameSpice, the open platform the games are built on (linked from the home hero).
+PUBLIC_GAMESPICE_URL=https://gamespice.net
 PUBLIC_DISCORD_URL=https://dis.zeesgames.com
 # The social accounts in the footer and the home page's Discord section.
 PUBLIC_YOUTUBE_URL=https://www.youtube.com/@zees_games

@@ -95,6 +95,7 @@ export const nl: Messages = {
       "Multiplayergames die ik voor de lol bouw en draai op het gamingplatform van {tmc}. Elke game laat zien wat het platform kan: deathmatch, surf en bhop, een physics-sandbox en een hele reeks minigames. Ze zijn allemaal nog in ontwikkeling.",
     tmc: "The Modding Community",
     pickGame: "Kies een game",
+    builtOn: 'Gebouwd op {gs}, het open platform achter de games.',
     myGoals: "Mijn doelen",
     statGames: "Games",
     statServers: "Mijn servers",

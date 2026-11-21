@@ -105,6 +105,7 @@ export const en = {
       "Multiplayer games I build for fun and run on {tmc}'s gaming platform. Each one shows off what the platform can do: deathmatch, surf and bhop, a physics sandbox, and a pile of minigames. All of them are still in development.",
     tmc: 'The Modding Community',
     pickGame: 'Pick a game',
+    builtOn: 'Built on {gs}, the open platform behind the games.',
     myGoals: 'My goals',
     statGames: 'Games',
     statServers: 'My servers',

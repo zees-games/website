@@ -94,6 +94,7 @@ export const zh: Messages = {
       "这些是我为了好玩而开发、并在 {tmc} 的游戏平台上运营的多人游戏。每一款都展示了平台的能力：死亡竞赛、Surf 与 Bhop、物理沙盒，以及一大堆小游戏。它们都还在开发中。",
     tmc: "The Modding Community",
     pickGame: "选择一款游戏",
+    builtOn: '基于 {gs} 构建，这是支撑这些游戏的开放平台。',
     myGoals: "我的目标",
     statGames: "游戏",
     statServers: "我的服务器",

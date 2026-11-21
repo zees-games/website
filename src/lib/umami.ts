@@ -51,6 +51,9 @@ export const UMAMI_EVENTS = [
    */
   'repo_link',
 
+  /** The GameSpice link (`place`: home). */
+  'gamespice_link',
+
   /** The Discord invite (`place`: header, menu, home, game, goals, footer). */
   'discord',
   /** A social account (`network`: youtube | x | facebook; `place`: home, footer). */
