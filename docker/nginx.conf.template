@@ -28,6 +28,10 @@ server {
     # The Umami snippet, or nothing (written at start by 40-umami.sh).
     include /etc/nginx/umami.conf;
 
+    # /api/play/<slug>: Play Solo's proxy to TMC's hotspot API, or a 503 when
+    # no token is set (written at start by 41-solo.sh).
+    include /etc/nginx/solo.conf;
+
     gzip on;
     gzip_proxied any;
     gzip_vary on;

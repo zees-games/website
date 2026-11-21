@@ -30,12 +30,31 @@ export const TmcHref = (path: string, locale: Locale) => `${TMC_URL}${LocalizePa
 export const TmcGameHref = (slug: string, locale: Locale) => TmcHref(`/${slug}`, locale)
 
 /**
- * Quick play for a game: TMC resolves the slug and opens its Play flow, which
- * picks a server (or launches directly when the game allows it). Every Play,
- * Play Now and play-solo button on this site goes here, never to a launcher of
- * our own.
+ * TMC's play page for a game: it resolves the slug and opens its Play flow.
+ * The href behind the Play Solo and Quick Play buttons, followed only without
+ * JS or on a modified click (new tab); a plain click plays in place instead
+ * (PlayWindow).
  */
 export const TmcPlayHref = (slug: string, locale: Locale) => TmcHref(`/${slug}/play`, locale)
+
+/**
+ * TMC's quick play frame for a game, the one TMC page made to be framed by a
+ * hotspot site: it joins the best server, or `server` (a TMC server id) when
+ * given. The Quick Play buttons frame it in place.
+ */
+export function TmcEmbedHref(slug: string, locale: Locale, server?: string): string {
+  const q = new URLSearchParams({ app: slug })
+  if (server) q.set('server', server)
+  return `${TmcHref('/embed/play', locale)}?${q}`
+}
+
+/**
+ * This site's own route that asks TMC how to start a game solo, in the browser
+ * (nginx proxies it to TMC's hotspot API with the site's hotspot token, which
+ * never reaches the browser: docker/41-solo.sh). It answers TMC's envelope,
+ * whose `data.frameUrl` is the game's browser build with `?solo=owner/repo`.
+ */
+export const SoloApi = (slug: string) => `/api/play/${encodeURIComponent(slug)}`
 
 /** A game's servers on TMC. */
 export const TmcServersHref = (slug: string, locale: Locale) => TmcHref(`/${slug}/servers/browse`, locale)

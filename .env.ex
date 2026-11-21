@@ -20,6 +20,15 @@ PUBLIC_FACEBOOK_URL=https://www.facebook.com/zeesgames
 UMAMI_SRC=https://visitor.modcommunity.net/script.js
 UMAMI_WEBSITE_ID=
 
+# Play Solo, read when the container starts (and by `npm run dev`). Never
+# PUBLIC_: the token is a secret. nginx proxies /api/play/<slug> to TMC's hotspot
+# API with it, which answers the game's browser build to frame. The token is
+# this site's hotspot token from TMC (zeesgames.com registered as a hotspot,
+# which is also what lets TMC's player be framed here). Unset: Play Solo says
+# it is unavailable; Quick Play works without it.
+TMC_API_URL=https://moddingcommunity.com
+TMC_HOTSPOT_TOKEN=
+
 # The container (docker-compose.yml). nginx listens on INTERNAL_PORT inside the
 # container; the host publishes it on BIND_ADDR:BIND_PORT.
 INTERNAL_PORT=8010

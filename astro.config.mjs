@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
+import { loadEnv } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
@@ -16,6 +17,27 @@ const SITE = (process.env.PUBLIC_SITE_URL ?? 'https://zeesgames.com').replace(/\
 // The game and maps pages that moved to a game's own site (src/lib/redirects.ts).
 const MOVED = MovedPagePaths()
 
+// Play Solo's `/api/play/<slug>` under `npm run dev`: the same proxy to TMC's
+// hotspot API that docker/41-solo.sh gives nginx, with the token from .env (not
+// PUBLIC_, so never inlined into a page). Unset: the dev route 503s like nginx.
+const ENV = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '')
+const TMC_API = (ENV.TMC_API_URL || 'https://moddingcommunity.com').replace(/\/+$/, '')
+const SOLO_PROXY = {
+  '/api/play': {
+    target: TMC_API,
+    changeOrigin: true,
+    rewrite: (/** @type {string} */ path) => `/api/app/v1/hotspot/play?app=${encodeURIComponent(path.replace(/^\/api\/play\//, ''))}`,
+    headers: ENV.TMC_HOTSPOT_TOKEN ? { Authorization: `Bearer ${ENV.TMC_HOTSPOT_TOKEN}` } : {},
+    bypass: (/** @type {any} */ _req, /** @type {any} */ res) => {
+      if (ENV.TMC_HOTSPOT_TOKEN) return undefined
+      res.statusCode = 503
+      res.setHeader('Content-Type', 'application/json')
+      res.end('{"ok":false,"code":"solo_off"}')
+      return false
+    },
+  },
+}
+
 export default defineConfig({
   site: SITE,
   // Astro's compressor drops the space between text and a following inline
@@ -23,7 +45,7 @@ export default defineConfig({
   compressHTML: false,
   vite: {
     plugins: [tailwindcss()],
-    server: { allowedHosts: ['x-tmc-dev01', 'tmcdev.net'] },
+    server: { allowedHosts: ['x-tmc-dev01', 'tmcdev.net'], proxy: SOLO_PROXY },
   },
   integrations: [
     react(),

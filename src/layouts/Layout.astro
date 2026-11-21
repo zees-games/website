@@ -4,8 +4,10 @@ import UmamiAnalytics from '../components/UmamiAnalytics.astro'
 import '../styles/global.css'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
+import PlayWindow from '../components/PlayWindow.astro'
 import { GITHUB_ORG, SITE_URL } from '../lib/site'
 import { Graph, type JsonLd } from '../lib/seo'
+import { UseI18n } from '../i18n'
 import { LANG_TAG, LOCALES, LocalizePath, OG_LOCALE, StripLocale, type Locale } from '../i18n/config'
 
 interface Props {
@@ -26,6 +28,7 @@ interface Props {
 
 const { locale, title, description: fullDescription, image = '/og/site.jpg', imageAlt, noAlternates = false, noindex = false, jsonLd = [] } = Astro.props
 // Search results cut a description near 160 characters: end long ones at a word instead.
+const { t } = UseI18n(locale)
 const description = fullDescription.length <= 160 ? fullDescription : `${fullDescription.slice(0, 157).replace(/\s+\S*$/, '')}…`
 const fullTitle = title.includes("Zee's Games") ? title : `${title} · Zee's Games`
 const canonical = new URL(Astro.url.pathname, SITE_URL).href
@@ -73,10 +76,12 @@ const base = StripLocale(Astro.url.pathname)
     <UmamiAnalytics />
   </head>
   <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only z-[60] rounded-xl bg-cyan px-4 py-2 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t.nav.skip}</a>
     <Header locale={locale} />
-    <main class="flex-1 overflow-x-clip">
+    <main id="main" tabindex="-1" class="flex-1 overflow-x-clip outline-none">
       <slot />
     </main>
     <Footer locale={locale} />
+    <PlayWindow locale={locale} />
   </body>
 </html>

@@ -1,40 +1,59 @@
 ---
 import { FaGithub } from 'react-icons/fa6'
-import { Play, Server, ExternalLink } from 'lucide-react'
+import { Play, Zap, Server, ExternalLink } from 'lucide-react'
 import type { Game } from '../data/games'
 import { ACCENT } from '../lib/accent'
 import { ServersFor } from '../data/servers'
-import { TmcPlayHref, TmcGameHref, TmcServerPlayHref, RepoHref } from '../lib/site'
+import { TmcPlayHref, TmcGameHref, TmcEmbedHref, RepoHref } from '../lib/site'
+import { ServerPlay } from '../lib/play'
 import type { Locale } from '../i18n/config'
 import { Fmt, UseI18n } from '../i18n'
 import { Ev } from '../lib/umami'
 
 /*
- * Every way to play leaves this site for The Modding Community: Play Now is
- * TMC's quick play for the game, and Zee's server is that server's own play
- * address there. Nothing here launches a game itself.
+ * Play Solo and Quick Play start the game in place, in this page's player
+ * (PlayWindow): Solo is the game's browser build on its own, Quick Play TMC's
+ * quick play joining the best server, and Zee's server the same into ours.
+ * Their hrefs are TMC's play pages, followed only without JS or on a modified
+ * click. The play links carry no Umami attributes: Umami's click handler would
+ * follow the href itself; PlayWindow tracks them instead.
  */
 interface Props { game: Game; locale: Locale; /** Where the buttons sit, for analytics. */ place: 'game' | 'maps' }
 const { game, locale, place } = Astro.props
-const ev = { game: game.slug, place }
 const { t } = UseI18n(locale)
 const a = ACCENT[game.accent]
 const server = ServersFor(game.slug)[0]
+const play = { 'data-slug': game.slug, 'data-title': game.title, 'data-place': place }
 ---
 
-<div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-  <a href={TmcPlayHref(game.slug, locale)} {...Ev('play_now', ev)} class:list={['col-span-2 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold transition hover:brightness-110', a.button]}>
-    <Play className="size-5 fill-current" aria-hidden="true" /> {t.play.playNow}
-  </a>
-  {server && (
-    <a href={TmcServerPlayHref(server, locale)} {...Ev('play_server', { ...ev, server: server.id })} class="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-panel px-5 py-3 font-semibold transition hover:border-emerald-400/60">
-      <Server className="size-5 text-emerald-400" aria-hidden="true" /> {t.play.zeesServer}
+<div class="flex flex-col gap-4">
+  <div class="grid gap-3 sm:max-w-xl sm:grid-cols-2">
+    <a href={TmcPlayHref(game.slug, locale)} data-play="solo" {...play} class:list={['flex items-center gap-3 rounded-2xl px-5 py-3.5 transition hover:brightness-110', a.button]}>
+      <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-ink/15"><Play className="size-5 fill-current" aria-hidden="true" /></span>
+      <span class="min-w-0 text-left leading-tight">
+        <span class="block text-lg font-bold">{t.play.solo}</span>
+        <span class="block text-xs font-medium opacity-75">{t.play.soloHint}</span>
+      </span>
     </a>
-  )}
-  <a href={TmcGameHref(game.slug, locale)} {...Ev('tmc_game', ev)} class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm leading-tight font-semibold transition hover:border-cyan/60 sm:px-5 sm:text-base">
-    <ExternalLink className="size-5 shrink-0 text-muted" aria-hidden="true" /> {Fmt(t.play.onTmc, { title: game.title })}
-  </a>
-  <a href={RepoHref(game.repo)} {...Ev('repo_link', { kind: 'game', repo: game.repo, place })} class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm leading-tight font-semibold transition hover:border-cyan/60 sm:px-5 sm:text-base">
-    <FaGithub className="size-5 shrink-0 text-muted" aria-hidden="true" /> {t.play.source}
-  </a>
+    <a href={TmcPlayHref(game.slug, locale)} data-play="quick" data-src={TmcEmbedHref(game.slug, locale)} {...play} class:list={['flex items-center gap-3 rounded-2xl border bg-panel/80 px-5 py-3.5 backdrop-blur transition hover:bg-panel-2', a.border]}>
+      <span class:list={['grid size-10 shrink-0 place-items-center rounded-xl', a.bg, a.text]}><Zap className="size-5 fill-current" aria-hidden="true" /></span>
+      <span class="min-w-0 text-left leading-tight">
+        <span class="block text-lg font-bold">{t.play.quick}</span>
+        <span class="block text-xs font-medium text-muted">{t.play.quickHint}</span>
+      </span>
+    </a>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+    {server && (
+      <a {...ServerPlay(server, locale, place)} class="inline-flex items-center gap-1.5 text-emerald-300 transition hover:text-emerald-200">
+        <Server className="size-4" aria-hidden="true" /> {t.play.zeesServer}
+      </a>
+    )}
+    <a href={TmcGameHref(game.slug, locale)} {...Ev('tmc_game', { game: game.slug, place })} class="inline-flex items-center gap-1.5 text-muted transition hover:text-text">
+      <ExternalLink className="size-4" aria-hidden="true" /> {Fmt(t.play.onTmc, { title: game.title })}
+    </a>
+    <a href={RepoHref(game.repo)} {...Ev('repo_link', { kind: 'game', repo: game.repo, place })} class="inline-flex items-center gap-1.5 text-muted transition hover:text-text">
+      <FaGithub className="size-4" aria-hidden="true" /> {t.play.source}
+    </a>
+  </div>
 </div>

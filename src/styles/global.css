@@ -29,7 +29,15 @@
   body { @apply bg-ink text-text font-sans antialiased; }
   h1, h2, h3, h4 { @apply font-display tracking-tight; }
   ::selection { background: color-mix(in oklab, var(--color-cyan) 35%, transparent); }
+  /* One visible focus ring for keyboard users everywhere, never on a mouse click. */
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 0.5rem; }
 }
+
+/* The player (PlayWindow) rises in; the backdrop fades. */
+@keyframes zg-rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
+@keyframes zg-fade { from { opacity: 0; } }
+.zg-player[open] { animation: zg-rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.zg-player[open]::backdrop { animation: zg-fade 220ms ease-out; }
 
 @utility neon-cyan {
   color: var(--color-cyan);

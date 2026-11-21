@@ -7,7 +7,8 @@ import ServerCard from '../../../../components/ServerCard.astro'
 import { GameBySlug } from '../../../../data/games'
 import { SERVERS, ServerAddress, ServerPath, type ZeeServer } from '../../../../data/servers'
 import { ACCENT } from '../../../../lib/accent'
-import { TmcServerHref, TmcServerPlayHref } from '../../../../lib/site'
+import { TmcServerHref } from '../../../../lib/site'
+import { ServerPlay } from '../../../../lib/play'
 import { LocalePaths, type Locale } from '../../../../i18n/config'
 import { Fmt, UseI18n } from '../../../../i18n'
 import { Ev, GameSiteEv } from '../../../../lib/umami'
@@ -58,7 +59,7 @@ const others = SERVERS.filter((s) => s.id !== server.id).slice(0, 3)
         {game ? Fmt(t.server.funGame, { title: game.title }) : <>{t.servers.multi[server.multi!]}. {t.server.funMulti}</>}
       </p>
       <div class="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
-        <a href={TmcServerPlayHref(server, locale)} {...Ev('play_server', { game: server.app, server: server.id, place: 'server' })} class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-7 py-3 font-semibold text-ink shadow-[0_0_28px_-6px_var(--color-emerald-400)] transition hover:brightness-110">
+        <a {...ServerPlay(server, locale, 'server')} class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-7 py-3 font-semibold text-ink shadow-[0_0_28px_-6px_var(--color-emerald-400)] transition hover:brightness-110">
           <Play className="size-5 fill-current" aria-hidden="true" /> {t.servers.play}
         </a>
         <div class="min-w-0 flex-1"><CopyAddress address={address} server={server.id} locale={locale} size="lg" /></div>

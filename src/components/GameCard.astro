@@ -1,6 +1,6 @@
 ---
 import { Asset } from '../lib/asset'
-import { ArrowUpRight, Map } from 'lucide-react'
+import { ArrowUpRight, Map, Play } from 'lucide-react'
 import type { Game } from '../data/games'
 import { ACCENT } from '../lib/accent'
 import { MapsFor } from '../lib/maps'
@@ -9,6 +9,7 @@ import type { Locale } from '../i18n/config'
 import { Fmt, UseI18n } from '../i18n'
 import { Ev } from '../lib/umami'
 import { GameHref } from '../lib/redirects'
+import { TmcPlayHref } from '../lib/site'
 
 interface Props { game: Game; locale: Locale; /** Which list the card is in, for analytics. */ place: 'games' | 'minigames' | 'more' }
 const { game, locale, place } = Astro.props
@@ -18,8 +19,14 @@ const maps = MapsFor(game.slug)
 const hasServer = ServersFor(game.slug).length > 0
 ---
 
-<!-- A game with its own site links there: its page here is a 301 to it. -->
-<a href={GameHref(game, locale)} {...Ev('game_card', { game: game.slug, place })} class="glow-card group relative flex flex-col overflow-hidden">
+<!--
+  The card is an article with one stretched link (the title's, over the whole
+  card; a game with its own site links there, GameHref) and a Play Solo button above it that starts the game in place
+  (PlayWindow), so a game is one click from the list. Two sibling links, never
+  a link inside a link.
+-->
+
+<article class="glow-card group relative flex flex-col overflow-hidden focus-within:border-cyan/60">
   <div class="relative aspect-[16/10] overflow-hidden">
     <img
       src={Asset(`/images/games/${game.slug}.webp`)}
@@ -41,15 +48,30 @@ const hasServer = ServersFor(game.slug).length > 0
     )}
   </div>
   <div class="flex flex-1 flex-col gap-2 p-5">
-    <h3 class="flex items-center gap-2 text-xl font-bold">
-      {game.title}
-      <ArrowUpRight className={`size-5 opacity-0 transition group-hover:opacity-100 ${a.text}`} aria-hidden="true" />
+    <h3 class="text-xl font-bold">
+      <a href={GameHref(game, locale)} {...Ev('game_card', { game: game.slug, place })} class="inline-flex items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-cyan">
+        {game.title}
+        <ArrowUpRight className={`size-5 opacity-0 transition group-hover:opacity-100 ${a.text}`} aria-hidden="true" />
+      </a>
     </h3>
     <p class="text-sm leading-relaxed text-muted">{g(game.slug).tagline}</p>
-    {maps && (
-      <p class="mt-auto flex items-center gap-1.5 pt-2 text-xs font-medium text-muted">
-        <Map className="size-3.5" aria-hidden="true" />{plural(t.card.maps, maps.maps.length)}
-      </p>
-    )}
+    <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+      {maps ? (
+        <p class="flex items-center gap-1.5 text-xs font-medium text-muted">
+          <Map className="size-3.5" aria-hidden="true" />{plural(t.card.maps, maps.maps.length)}
+        </p>
+      ) : <span></span>}
+      <a
+        href={TmcPlayHref(game.slug, locale)}
+        data-play="solo"
+        data-slug={game.slug}
+        data-title={game.title}
+        data-place={place}
+        aria-label={`${t.play.solo}: ${game.title}`}
+        class:list={['relative z-10 inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold transition hover:brightness-110', a.button]}
+      >
+        <Play className="size-4 fill-current" aria-hidden="true" /> {t.play.solo}
+      </a>
+    </div>
   </div>
-</a>
+</article>

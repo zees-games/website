@@ -10,7 +10,7 @@ A static [Astro](https://astro.build) site styled with Tailwind CSS.
 | --- | --- |
 | `/` | Every game, with Zee's running servers first |
 | `/goals` | Why these games exist |
-| `/<game>` | A game: summary, how to play, modes, Play Now |
+| `/<game>` | A game: summary, how to play, modes, Play Solo and Quick Play in the page's player |
 | `/<game>/maps` | Every map in the game's map pack, with a link to the pack on GitHub; ported maps show the Godot version next to a screenshot of the original |
 
 Every page also exists in Spanish, French, German, Russian, Dutch, Japanese, Chinese and Portuguese under `/es`, `/fr`, `/de`, `/ru`, `/nl`, `/ja`, `/zh` and `/pt` (English has no prefix), the same languages as The Modding Community.
@@ -31,7 +31,7 @@ npm run dev
 
 Step-by-step release commands and the post-deploy checks are in [DEPLOY.md](DEPLOY.md).
 
-The image builds the site and serves `dist/` from nginx. `.env` is read twice: at **build** time for the `PUBLIC_*` origins, which are inlined into the pages, and at **container start** for the Umami settings and compose's ports.
+The image builds the site and serves `dist/` from nginx. `.env` is read twice: at **build** time for the `PUBLIC_*` origins, which are inlined into the pages, and at **container start** for the Umami settings, Play Solo's token and compose's ports.
 
 ```sh
 cp .env.ex .env   # set the origins, UMAMI_*, INTERNAL_PORT, BIND_ADDR, BIND_PORT
@@ -39,6 +39,8 @@ docker compose up -d --build
 ```
 
 Analytics: set `UMAMI_SRC` and `UMAMI_WEBSITE_ID` in `.env` to load [Umami](https://umami.is). They are read when the container starts, so `docker compose up -d --force-recreate` applies a change without a rebuild. The custom events are listed in `src/lib/umami.ts`.
+
+Play Solo: set `TMC_HOTSPOT_TOKEN` (this site's TMC hotspot token, a secret) and optionally `TMC_API_URL` in `.env`. The container proxies `/api/play/<game>` to TMC with it, read at start like Umami; unset, Play Solo says it is unavailable and Quick Play still works. `npm run dev` proxies the same route from `.env`.
 
 The icon set and share banners in `public/` and `public/og/` are generated: `npx playwright install chromium` once, then `npm run brand` after adding a game or changing a cover.
 

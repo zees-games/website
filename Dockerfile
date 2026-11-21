@@ -29,6 +29,8 @@ ENV INTERNAL_PORT=${INTERNAL_PORT}
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
 # Turns UMAMI_* from .env into the include that injects the analytics snippet.
 COPY --chmod=755 docker/40-umami.sh /docker-entrypoint.d/40-umami.sh
+# Turns TMC_API_URL and TMC_HOTSPOT_TOKEN from .env into Play Solo's proxy.
+COPY --chmod=755 docker/41-solo.sh /docker-entrypoint.d/41-solo.sh
 
 # COPY merges into a directory: clear the stock welcome page first.
 RUN rm -rf /usr/share/nginx/html/*

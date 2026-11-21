@@ -3,7 +3,7 @@ import { Play, Server, Shuffle } from 'lucide-react'
 import { GameBySlug } from '../data/games'
 import { ServerAddress, ServerPath, type ZeeServer } from '../data/servers'
 import { ACCENT } from '../lib/accent'
-import { TmcServerPlayHref } from '../lib/site'
+import { ServerPlay } from '../lib/play'
 import type { Locale } from '../i18n/config'
 import { UseI18n } from '../i18n'
 import { Ev, GameSiteEv } from '../lib/umami'
@@ -12,7 +12,7 @@ import { GameHref } from '../lib/redirects'
 
 /*
  * One of Zee's servers in a list: name and game, its address to copy, Play
- * (TMC's own play address for it) and the server's page here.
+ * (in place, on this page: ServerPlay) and the server's page here.
  */
 interface Props { server: ZeeServer; locale: Locale; /** Which page lists it, for analytics. */ place: 'servers' | 'server' }
 const { server, locale, place } = Astro.props
@@ -38,7 +38,7 @@ const Icon = game ? Server : Shuffle
   </div>
   <CopyAddress address={ServerAddress(server)} server={server.id} locale={locale} />
   <div class="mt-auto flex gap-2">
-    <a href={TmcServerPlayHref(server, locale)} {...Ev('play_server', { game: server.app, server: server.id, place })} class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110">
+    <a {...ServerPlay(server, locale, place)} class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-ink transition hover:brightness-110">
       <Play className="size-4 fill-current" aria-hidden="true" /> {t.servers.play}
     </a>
     <a href={p(ServerPath(server))} {...Ev('server_card', { server: server.id, place })} class="inline-flex flex-1 items-center justify-center rounded-lg border border-line bg-night px-4 py-2 text-sm font-semibold transition hover:border-cyan/60">

@@ -16,12 +16,17 @@
  */
 export const UMAMI_EVENTS = [
   /*
-   * Leaving to play. `game` is the slug; `place` is where the button sits
-   * (`game` page or `maps` page), which says whether the maps page sells the
-   * game or only gets read.
+   * Playing, in place on this page (PlayWindow). `game` is the slug; `place` is
+   * where the button sits (`game` page, `maps` page, `server` page, `servers`
+   * list), which says whether the maps page sells the game or only gets read.
+   * play_solo is the browser build alone, play_quick TMC's quick play joining
+   * the best server, play_server quick play into one of Zee's servers.
    */
-  'play_now',
+  'play_solo',
+  'play_quick',
   'play_server',
+  /** The player could not start (`mode`: solo | quick; `why`: unavailable | offline | network | slow). */
+  'play_error',
   /** A game's page on TMC (`place`: buttons on the game or maps page, or the game page's sidebar). */
   'tmc_game',
   /** A game's server browser on TMC. */
@@ -132,7 +137,7 @@ export function LocaleFromPath(path: string): string {
 
 /**
  * The attributes that make Umami's script track a click on an element, for
- * spreading onto a static link: `<a {...Ev('play_now', { game, place })}>`.
+ * spreading onto a static link: `<a {...Ev('play_quick', { game, place })}>`.
  * Without the Umami script they are inert.
  */
 export function Ev(name: UmamiEventName, data: Record<string, string | undefined> = {}): Record<string, string> {

@@ -1,0 +1,244 @@
+---
+import { Loader2, Maximize2, ExternalLink, RotateCcw, X, TriangleAlert } from 'lucide-react'
+import type { Locale } from '../i18n/config'
+import { UseI18n } from '../i18n'
+
+/*
+ * The game player, in place on this page: one modal <dialog> per page, opened
+ * by any link carrying `data-play` (PlayButtons, the server pages). A plain
+ * click never leaves the page and never opens a tab; the link's own href (TMC's
+ * play page) is only followed without JS or on a modified click.
+ *
+ * - `data-play="solo"`: asks this site's `/api/play/<slug>` (SoloApi) for the
+ *   game's browser build and frames its `frameUrl` (`embed.html?solo=owner/repo`).
+ *   Solo never falls back to quick play: with no build it says so and offers
+ *   TMC, because quick play shows a server connect screen, which is not solo.
+ * - `data-play="quick"` / `"server"`: frames `data-src`, TMC's quick play
+ *   embed (TmcEmbedHref), joining the best server or the given one.
+ */
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const { t } = UseI18n(locale)
+const s = t.player
+---
+
+<dialog
+  id="zg-player"
+  aria-labelledby="zg-player-title"
+  data-solo-title={s.soloTitle}
+  data-quick-title={s.quickTitle}
+  data-loading={s.loading}
+  data-slow={s.slow}
+  data-unavailable={s.unavailable}
+  data-offline={s.offline}
+  data-network={s.network}
+  class="zg-player m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-text backdrop:bg-ink/85 backdrop:backdrop-blur-sm sm:h-[min(52rem,calc(100dvh-3rem))] sm:w-[min(96rem,calc(100vw-3rem))]"
+>
+  <div class="flex h-full flex-col overflow-hidden border-line bg-night shadow-[0_30px_120px_-20px_rgb(0_0_0/0.9)] sm:rounded-2xl sm:border">
+    <div class="flex items-center gap-2 border-b border-line bg-panel/90 px-3 py-2 sm:px-4">
+      <span class="size-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_var(--color-emerald-400)]" aria-hidden="true"></span>
+      <h2 id="zg-player-title" class="min-w-0 flex-1 truncate font-display text-sm font-semibold sm:text-base"></h2>
+      <button type="button" data-player-fullscreen class="rounded-lg p-2 text-muted transition hover:bg-panel-2 hover:text-text" aria-label={s.fullscreen} title={s.fullscreen}>
+        <Maximize2 className="size-4" aria-hidden="true" />
+      </button>
+      <button type="button" data-player-close class="rounded-lg p-2 text-muted transition hover:bg-panel-2 hover:text-text" aria-label={s.close} title={s.close}>
+        <X className="size-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div data-player-stage class="relative min-h-0 flex-1 bg-black">
+      <div data-player-status class="absolute inset-0 grid place-items-center p-6 text-center" role="status" aria-live="polite">
+        <div class="max-w-md">
+          <Loader2 data-player-spinner className="mx-auto size-10 animate-spin text-cyan" aria-hidden="true" />
+          <TriangleAlert data-player-warn className="mx-auto hidden size-10 text-amber" aria-hidden="true" />
+          <p data-player-message class="mt-4 text-muted"></p>
+          <div data-player-actions class="mt-6 hidden flex-wrap justify-center gap-3">
+            <button type="button" data-player-retry class="inline-flex items-center gap-2 rounded-xl border border-line bg-panel px-4 py-2.5 text-sm font-semibold transition hover:border-cyan/60">
+              <RotateCcw className="size-4" aria-hidden="true" /> {s.retry}
+            </button>
+            <a data-player-tmc href="#" class="inline-flex items-center gap-2 rounded-xl bg-cyan px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110">
+              {s.openOnTmc} <ExternalLink className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { track } from '../lib/umami'
+  import { SoloApi } from '../lib/site'
+
+  /**
+   * How long the frame may take before the window says it is slow. Not a cap:
+   * the frame keeps loading and the notice clears if it arrives. A cold build
+   * (first download of a 30-60 MB pack) often takes 10-15 s.
+   */
+  const SLOW_MS = 20_000
+
+  const dialog = document.querySelector<HTMLDialogElement>('#zg-player')
+  if (dialog) Init(dialog)
+
+  function Init(dialog: HTMLDialogElement) {
+    const q = <T extends Element>(sel: string) => dialog.querySelector<T>(sel)!
+    const title = q<HTMLElement>('#zg-player-title')
+    const stage = q<HTMLElement>('[data-player-stage]')
+    const status = q<HTMLElement>('[data-player-status]')
+    const spinner = q<SVGElement>('[data-player-spinner]')
+    const warn = q<SVGElement>('[data-player-warn]')
+    const message = q<HTMLElement>('[data-player-message]')
+    const actions = q<HTMLElement>('[data-player-actions]')
+    const tmc = q<HTMLAnchorElement>('[data-player-tmc]')
+    const text = dialog.dataset as Record<string, string>
+    const fill = (s: string, title: string) => s.replaceAll('{title}', title)
+
+    let current: HTMLAnchorElement | null = null
+    let frame: HTMLIFrameElement | null = null
+    let slow = 0
+    // Bumped on every start and close, so a late solo answer cannot frame a
+    // game into a window that was closed or restarted meanwhile.
+    let run = 0
+
+    function Show(kind: 'loading' | 'error', msg: string) {
+      status.hidden = false
+      spinner.classList.toggle('hidden', kind !== 'loading')
+      warn.classList.toggle('hidden', kind !== 'error')
+      actions.classList.toggle('hidden', kind !== 'error')
+      actions.classList.toggle('flex', kind === 'error')
+      message.textContent = msg
+    }
+
+    function Fail(why: 'unavailable' | 'offline' | 'network', mode: string, game: string) {
+      ClearFrame()
+      Show('error', fill(text[why], current?.dataset.title ?? ''))
+      track('play_error', { mode, why, game })
+    }
+
+    function ClearFrame() {
+      clearTimeout(slow)
+      frame?.remove()
+      frame = null
+    }
+
+    function Frame(src: string, mode: string, game: string, id: number) {
+      if (id !== run) return
+      ClearFrame()
+      const f = document.createElement('iframe')
+      f.src = src
+      f.title = title.textContent ?? ''
+      f.allow = 'autoplay; fullscreen; gamepad; clipboard-write; local-network-access; local-network; loopback-network'
+      f.allowFullscreen = true
+      f.referrerPolicy = 'strict-origin-when-cross-origin'
+      f.className = 'absolute inset-0 size-full border-0'
+      f.addEventListener('load', () => {
+        if (frame !== f) return
+        clearTimeout(slow)
+        status.hidden = true
+        f.focus()
+      })
+      slow = window.setTimeout(() => {
+        if (frame !== f) return
+        // A notice over the loading spinner; the frame may still arrive.
+        message.textContent = text.slow
+        track('play_error', { mode, why: 'slow', game })
+      }, SLOW_MS)
+      frame = f
+      stage.prepend(f)
+    }
+
+    async function Solo(slug: string, id: number) {
+      let res: Response
+      try {
+        res = await fetch(SoloApi(slug), { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      } catch {
+        if (id === run) Fail('network', 'solo', slug)
+        return
+      }
+      if (id !== run) return
+      // The site's proxy is off (no token) or TMC refused the token.
+      if (res.status === 401 || res.status === 403 || res.status >= 500) return Fail('offline', 'solo', slug)
+      const body = await res.json().catch(() => null)
+      if (id !== run) return
+      const url = SafeUrl(body?.data?.frameUrl)
+      // Only the browser build: never TMC's quick play, which is a server.
+      if (!body?.ok || !url) return Fail('unavailable', 'solo', slug)
+      Frame(url, 'solo', slug, id)
+    }
+
+    function Start() {
+      if (!current) return
+      const mode = current.dataset.play!
+      const slug = current.dataset.slug ?? ''
+      const id = ++run
+      title.textContent = fill(mode === 'solo' ? text.soloTitle : text.quickTitle, current.dataset.title ?? '')
+      tmc.href = current.href
+      ClearFrame()
+      Show('loading', fill(text.loading, current.dataset.title ?? ''))
+      if (mode === 'solo') {
+        void Solo(slug, id)
+      } else {
+        const url = SafeUrl(current.dataset.src)
+        if (url) Frame(url, mode, slug, id)
+        else Fail('unavailable', mode, slug)
+      }
+    }
+
+    function Open(link: HTMLAnchorElement) {
+      current = link
+      if (!dialog.open) dialog.showModal()
+      document.documentElement.classList.add('overflow-hidden')
+      Start()
+      const mode = link.dataset.play
+      track(mode === 'solo' ? 'play_solo' : mode === 'server' ? 'play_server' : 'play_quick', {
+        game: link.dataset.slug,
+        place: link.dataset.place,
+        server: link.dataset.server,
+      })
+    }
+
+    function Close() {
+      if (dialog.open) dialog.close()
+    }
+
+    // Closing stops the game: the frame goes, so does its audio and its socket.
+    dialog.addEventListener('close', () => {
+      run++
+      ClearFrame()
+      document.documentElement.classList.remove('overflow-hidden')
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+      current?.focus()
+    })
+    // A click on the backdrop (outside the window) closes it, like Escape.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) Close()
+    })
+    q<HTMLButtonElement>('[data-player-close]').addEventListener('click', Close)
+    q<HTMLButtonElement>('[data-player-retry]').addEventListener('click', Start)
+    q<HTMLButtonElement>('[data-player-fullscreen]').addEventListener('click', () => {
+      if (document.fullscreenElement) void document.exitFullscreen()
+      else void stage.requestFullscreen?.().catch(() => {})
+    })
+
+    // One listener for every play link on the page, so links rendered anywhere
+    // (buttons, server cards) need only their data attributes.
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-play]')
+      if (!link) return
+      e.preventDefault()
+      Open(link)
+    })
+  }
+
+  /** An http(s) URL, or null: nothing else may become a frame's src. */
+  function SafeUrl(v: unknown): string | null {
+    if (typeof v !== 'string') return null
+    try {
+      const u = new URL(v, location.href)
+      return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null
+    } catch {
+      return null
+    }
+  }
+</script>
