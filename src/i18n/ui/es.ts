@@ -78,7 +78,7 @@ export const es: Messages = {
     source: 'Código',
   },
   player: {
-    soloTitle: "{title}: Solo",
+    soloTitle: "{title}: en solitario",
     quickTitle: "{title}: Partida rápida",
     loading: "Iniciando {title}…",
     slow: "Está tardando más de lo normal. Puede que el juego aún arranque.",

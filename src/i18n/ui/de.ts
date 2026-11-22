@@ -78,7 +78,7 @@ export const de: Messages = {
     source: 'Quellcode',
   },
   player: {
-    soloTitle: "{title}: Solo",
+    soloTitle: "{title}: Einzelspieler",
     quickTitle: "{title}: Schnell spielen",
     loading: "{title} wird gestartet…",
     slow: "Das dauert länger als üblich. Das Spiel startet vielleicht noch.",

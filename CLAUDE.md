@@ -30,6 +30,7 @@ Zee's Games' public site (zeesgames.com): a static Astro + React + Tailwind 4 si
 
 - `npm run dev`; `heavy -- npm run build` (runs `astro check`, then the static build). There is no test suite: build, then look at the pages.
 - `heavy -- docker compose build` checks the image.
+- `npm run test:i18n` (plain node, needs Node 22.18+ for type stripping) checks every `ui/`, `games/` and `controls/` catalogue against English: keys, array lengths, `{placeholders}`, plural forms, empty values, and values identical to English (allowlist in the script: key caps, game modes, loanwords per language). Run it before any catalogue change is committed.
 - `npm run test:redirects` after a build checks the moved game and maps pages (map file, fallback pages, sitemap, links); give it the running image's base URL (or the live host's) to also check nginx's 301s and the 404 page. It also fails on any internal link to a page the build did not write. The owner deploys by `DEPLOY.md`; agents never deploy.
 
 ## Rules
