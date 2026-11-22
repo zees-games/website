@@ -277,7 +277,7 @@ export const nl: Messages = {
         "Deze games zijn een werkende etalage voor het TMC-gamingplatform: beweging, gevechten, voertuigen, NPC's, physics, leaderboards, parties, matchmaking en dedicated servers, allemaal gebouwd met dezelfde open Dot-addons die elk ander project kan gebruiken. Als een van deze games iets kan, kan die van jou het ook.",
         "Een demo zijn is geen excuus voor een saaie game. Elke game krijgt eigen maps, modi en afwerking, zodat hij het spelen op zichzelf waard is.",
       ],
-      tiles: ["Beweging", "Gevechten", "Voertuigen", "NPC-AI", "Physics", "Leaderboards", "Parties", "Matchmaking", "Servers"],
+      tiles: ["Beweging", "Gevechten", "Voertuigen", "NPC-AI", "Fysica", "Ranglijsten", "Groepen", "Matchmaking", "Servers"],
     },
     community: {
       title: "De nadruk op communityservers",

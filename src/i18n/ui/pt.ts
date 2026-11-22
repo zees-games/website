@@ -278,7 +278,7 @@ export const pt: Messages = {
         'Estes jogos são uma montra funcional da plataforma de jogos da TMC: movimento, combate, veículos, NPC, física, classificações, parties, matchmaking e servidores dedicados, tudo construído com os mesmos addons abertos Dot que qualquer outro projeto pode usar. Se um destes jogos consegue fazer algo, o seu também consegue.',
         'Ser uma demo não é desculpa para um jogo aborrecido. Cada um tem os seus próprios mapas, modos e acabamento, por isso vale a pena jogá-lo por si só.',
       ],
-      tiles: ['Movimento', 'Combate', 'Veículos', 'IA de NPC', 'Física', 'Classificações', 'Parties', 'Matchmaking', 'Servidores'],
+      tiles: ['Movimento', 'Combate', 'Veículos', 'IA de NPC', 'Física', 'Classificações', 'Grupos', 'Matchmaking', 'Servidores'],
     },
     community: {
       title: 'Foco nos servidores da comunidade',

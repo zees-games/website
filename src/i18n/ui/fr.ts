@@ -278,7 +278,7 @@ export const fr: Messages = {
         'Ces jeux sont une vitrine fonctionnelle de la plateforme de jeux de TMC : déplacements, combat, véhicules, PNJ, physique, classements, parties, matchmaking et serveurs dédiés, le tout construit avec les mêmes addons Dot ouverts que n’importe quel autre projet peut utiliser. Si l’un de ces jeux sait le faire, le vôtre aussi.',
         'Être une démo n’est pas une excuse pour un jeu ennuyeux. Chacun a ses propres cartes, ses modes et sa finition, et mérite d’être joué pour lui-même.',
       ],
-      tiles: ['Déplacements', 'Combat', 'Véhicules', 'IA des PNJ', 'Physique', 'Classements', 'Parties', 'Matchmaking', 'Serveurs'],
+      tiles: ['Déplacements', 'Combat', 'Véhicules', 'IA des PNJ', 'Physique', 'Classements', 'Groupes', 'Matchmaking', 'Serveurs'],
     },
     community: {
       title: 'Priorité aux serveurs communautaires',
