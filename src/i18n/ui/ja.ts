@@ -24,6 +24,13 @@ export const ja: Messages = {
     bannerAlt: "Zee's Games のバナー：ワイヤーフレームの風景に浮かぶネオンのタイトル",
     ogAlt: "Zee's Games：ネオンの Z ロゴ、ゲーム一覧、そのうち 3 本のスクリーンショット",
     ogGameAlt: "Zee's Games の {title}",
+    bannerFree: "無料・オープンソース・ブラウザで遊べる",
+    bannerTaglines: {
+      'prop-hunt': "何にでも化けろ。何でも狩れ。",
+      'playlot': "みんなで作って、壊して、遊ぼう。",
+      'fatal-contact': "速いフラグ。二度目はない。",
+      'airdrift': "ランプを滑れ。タイムに勝て。",
+    },
   },
   nav: {
     skip: '本文へスキップ',

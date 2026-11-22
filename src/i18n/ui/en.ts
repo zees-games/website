@@ -35,6 +35,13 @@ export const en = {
     bannerAlt: "Zee's Games banner: neon title over a wireframe landscape",
     ogAlt: "Zee's Games: the neon Z logo, the list of games and screenshots of three of them",
     ogGameAlt: "{title} on Zee's Games",
+    bannerFree: "Free, open source, plays in your browser",
+    bannerTaglines: {
+      'prop-hunt': "Hide as anything. Hunt everything.",
+      'playlot': "Build, break and play together.",
+      'fatal-contact': "Fast frags. No second chances.",
+      'airdrift': "Surf the ramps. Beat the clock.",
+    },
   },
   nav: {
     skip: 'Skip to content',

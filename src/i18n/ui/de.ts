@@ -26,6 +26,13 @@ export const de: Messages = {
     bannerAlt: "Zee's Games Banner: Neon-Titel über einer Drahtgitter-Landschaft",
     ogAlt: "Zee's Games: das Neon-Z-Logo, die Liste der Spiele und Screenshots von drei davon",
     ogGameAlt: "{title} auf Zee's Games",
+    bannerFree: "Kostenlos, Open Source, spielbar im Browser",
+    bannerTaglines: {
+      'prop-hunt': "Werden Sie zu allem. Jagen Sie alles.",
+      'playlot': "Gemeinsam bauen, zerstören und spielen.",
+      'fatal-contact': "Schnelle Frags. Keine zweite Chance.",
+      'airdrift': "Die Rampen surfen. Die Uhr schlagen.",
+    },
   },
   nav: {
     skip: 'Zum Inhalt springen',

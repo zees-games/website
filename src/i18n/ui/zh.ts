@@ -24,6 +24,13 @@ export const zh: Messages = {
     bannerAlt: "Zee's Games 横幅：线框风景上方的霓虹标题",
     ogAlt: "Zee's Games：霓虹 Z 标志、游戏列表以及其中三款游戏的截图",
     ogGameAlt: "Zee's Games 上的 {title}",
+    bannerFree: "免费、开源、在浏览器中游玩",
+    bannerTaglines: {
+      'prop-hunt': "化身万物，猎捕一切。",
+      'playlot': "一起建造、破坏和玩耍。",
+      'fatal-contact': "快节奏击杀，没有第二次机会。",
+      'airdrift': "滑上坡道，跑赢时间。",
+    },
   },
   nav: {
     skip: '跳到正文',

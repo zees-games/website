@@ -2,6 +2,7 @@
 import { Asset } from '../../../../lib/asset'
 import { ArrowRight, ExternalLink, Gamepad2, Keyboard, MessageSquareOff, Play, Shuffle } from 'lucide-react'
 import Layout from '../../../../layouts/Layout.astro'
+import { GameBannerPath } from '../../../../lib/og'
 import CopyAddress from '../../../../components/CopyAddress.astro'
 import ServerCard from '../../../../components/ServerCard.astro'
 import { GameBySlug } from '../../../../data/games'
@@ -41,7 +42,7 @@ const others = SERVERS.filter((s) => s.id !== server.id).slice(0, 3)
   locale={locale}
   title={server.name}
   description={description}
-  image={game ? `/og/${game.slug}.jpg` : undefined}
+  image={game ? GameBannerPath(game.slug, locale) : undefined}
   imageAlt={game ? Fmt(t.meta.ogGameAlt, { title: game.title }) : t.meta.ogAlt}
   jsonLd={[BreadcrumbLd(locale, [[t.meta.serversTitle, '/servers'], [server.name, ServerPath(server)]])]}
 >

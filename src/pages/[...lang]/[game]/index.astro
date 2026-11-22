@@ -2,6 +2,7 @@
 import { Asset } from '../../../lib/asset'
 import { FaDiscord, FaGithub } from 'react-icons/fa6'
 import Layout from '../../../layouts/Layout.astro'
+import { GameBannerPath } from '../../../lib/og'
 import PlayButtons from '../../../components/PlayButtons.astro'
 import MovedPage from '../../../components/MovedPage.astro'
 import GameCard from '../../../components/GameCard.astro'
@@ -46,7 +47,7 @@ const SURFACE_ICON = { roadmap: Route, changelog: History, bugs: Bug }
 ---
 
 {site ? <MovedPage locale={locale} title={game.title} to={to} message={Rich(t.game.gameMoved, { host: siteLink }, { title: game.title })} /> : (
-<Layout locale={locale} title={game.title} description={Fmt(t.meta.gameDescription, { title: game.title, tagline: text.tagline })} image={`/og/${game.slug}.jpg`} imageAlt={Fmt(t.meta.ogGameAlt, { title: game.title })} jsonLd={[GameLd(game, text, locale), BreadcrumbLd(locale, [[game.title, `/${game.slug}`]])]}>
+<Layout locale={locale} title={game.title} description={Fmt(t.meta.gameDescription, { title: game.title, tagline: text.tagline })} image={GameBannerPath(game.slug, locale)} imageAlt={Fmt(t.meta.ogGameAlt, { title: game.title })} jsonLd={[GameLd(game, text, locale), BreadcrumbLd(locale, [[game.title, `/${game.slug}`]])]}>
   <!-- Hero -->
   <section class="relative isolate overflow-hidden border-b border-line/60">
     <img src={cover} width="1920" height="1080" alt="" class="absolute inset-0 -z-20 size-full object-cover opacity-45" />

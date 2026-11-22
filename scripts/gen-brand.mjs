@@ -8,13 +8,18 @@
  * Writes, all committed:
  *   public/favicon.svg, public/favicon.ico (16/32/48), public/apple-touch-icon.png,
  *   public/icon-192.png, public/icon-512.png, public/icon-maskable-512.png,
- *   public/og/site.jpg, public/og/<slug>.jpg (1200x630, one per game)
+ *   public/og/site.jpg, public/og/<slug>.jpg (1200x630, one per game),
+ *   public/og/<locale>/<slug>.jpg (the hotspot games, in the eight other languages)
  *
  * The banners are drawn in a real browser so they use the site's own fonts
  * (Space Grotesk from @fontsource-variable) and the same neon look as the
  * pages. Their text is only proper nouns and the address, so one image serves
  * all nine locales; a game with its own site (HOTSPOT_ART) also carries that
- * site's English tagline, as its own banners do.
+ * site's tagline and a "free, open source" line, so it gets one banner per
+ * locale (public/og/<locale>/<slug>.jpg, text from `meta.bannerTaglines` and
+ * `meta.bannerFree` in src/i18n/ui). Russian falls back to Noto Sans, Japanese
+ * and Chinese to Noto Sans JP / SC (all OFL, @fontsource devDependencies),
+ * because Space Grotesk and DM Sans have no Cyrillic or CJK glyphs.
  */
 import { chromium } from 'playwright'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
@@ -22,6 +27,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { GAMES } from '../src/data/games.ts'
+import { LOCALES } from '../src/i18n/config.ts'
+import { LOCALIZED_BANNER_SLUGS } from '../src/lib/og.ts'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC = join(ROOT, 'public')
@@ -63,7 +70,7 @@ function IconSvg({ full = false, scale = 1 } = {}) {
  * The games that have their own site (a TMC hotspot) use that site's mark and
  * banner look, so a link shared from here previews the same as one shared from
  * the site. Copied from website-hs-games (src/lib/marks.ts: tile, scene, grid,
- * motif, extras; src/lib/games.ts: theme accent, bgHue, tagline; the domain);
+ * motif, extras; src/lib/games.ts: theme accent, bgHue; the domain; taglines come from src/i18n/ui);
  * keep in step with it by hand.
  *
  * - Prop Hunt: an armchair with googly eyes (the props are the furniture).
@@ -76,7 +83,7 @@ const INK_PL = '#1a2e05'
 const HOTSPOT_ART = {
   'prop-hunt': {
     // Its accent (#c026d3) is too dark for the tagline on this backdrop: the tagline uses the grid colour.
-    domain: 'prophunt.net', accent: '#c026d3', accentText: '#e879f9', bgHue: 292, tagline: 'Hide as anything. Hunt everything.',
+    domain: 'prophunt.net', accent: '#c026d3', accentText: '#e879f9', bgHue: 292,
     tile: ['#e879f9', '#86198f'], scene: ['#14041a', '#4a0d52'], grid: '#e879f9',
     motif: [
       `<g stroke="${INK_PH}" stroke-width="2.5" stroke-linejoin="round">`,
@@ -96,7 +103,7 @@ const HOTSPOT_ART = {
     extras: '<path d="M1200 0L1200 120L760 600L620 600Z" fill="#fff" opacity="0.07"/><ellipse cx="912" cy="424" rx="230" ry="26" fill="#000" opacity="0.35"/>',
   },
   playlot: {
-    domain: 'playlot.app', accent: '#84cc16', bgHue: 150, tagline: 'Build, break and play together.',
+    domain: 'playlot.app', accent: '#84cc16', bgHue: 150,
     tile: ['#bef264', '#4d7c0f'], scene: ['#050f07', '#143a1c'], grid: '#a3e635',
     motif: [
       `<g stroke="${INK_PL}" stroke-width="2.5" stroke-linejoin="round">`,
@@ -117,7 +124,7 @@ const HOTSPOT_ART = {
     ].join(''),
   },
   'fatal-contact': {
-    domain: 'fatalcontact.net', accent: '#f97316', bgHue: 18, tagline: 'Fast frags. No second chances.',
+    domain: 'fatalcontact.net', accent: '#f97316', bgHue: 18,
     tile: ['#2b1208', '#080504'], scene: ['#0a0503', '#2e1207'], grid: '#f97316',
     motif: [
       '<circle cx="32" cy="32" r="17" fill="none" stroke="#f97316" stroke-width="4.5"/>',
@@ -133,7 +140,7 @@ const HOTSPOT_ART = {
     ].join(''),
   },
   airdrift: {
-    domain: 'airdrift.net', accent: '#06b6d4', bgHue: 195, tagline: 'Surf the ramps. Beat the clock.',
+    domain: 'airdrift.net', accent: '#06b6d4', bgHue: 195,
     tile: ['#38bdf8', '#082f49'], scene: ['#020b14', '#0b3a52'], grid: '#22d3ee',
     motif: [
       '<path d="M5 58L37 37L41 58Z" fill="#a5f3fc"/>',
@@ -199,6 +206,16 @@ function Ico(pngs) {
 const font = (pkg, file) => pathToFileURL(join(ROOT, 'node_modules/@fontsource-variable', pkg, 'files', file)).href
 const asset = (p) => pathToFileURL(join(PUBLIC, p)).href
 
+const fontCss = (pkg, file) => pathToFileURL(join(ROOT, 'node_modules', pkg, file)).href
+/** Per language: fallback families for glyphs Space Grotesk and DM Sans lack, and the fontsource stylesheets that define them. */
+const FALLBACK = {
+  ru: { family: "'Noto Sans Variable'", css: [fontCss('@fontsource-variable/noto-sans', 'wght.css')] },
+  ja: { family: "'Noto Sans JP'", css: ['500', '700'].map((w) => fontCss('@fontsource/noto-sans-jp', `${w}.css`)) },
+  zh: { family: "'Noto Sans SC'", css: ['500', '700'].map((w) => fontCss('@fontsource/noto-sans-sc', `${w}.css`)) },
+}
+const FontLinks = (locale) => (FALLBACK[locale]?.css ?? []).map((href) => `<link rel="stylesheet" href="${href}">`).join('')
+const FontFamilies = (locale) => (FALLBACK[locale] ? `${FALLBACK[locale].family}, ` : '')
+
 const BASE_CSS = `
 @font-face { font-family: 'SG'; src: url('${font('space-grotesk', 'space-grotesk-latin-wght-normal.woff2')}') format('woff2'); font-weight: 300 700; }
 @font-face { font-family: 'DM'; src: url('${font('dm-sans', 'dm-sans-latin-wght-normal.woff2')}') format('woff2'); font-weight: 100 1000; }
@@ -260,9 +277,12 @@ function GameBanner(game) {
 }
 
 /** A hotspot game's banner, laid out like its site's own (website-hs-games OgImage): scene and mark right; brand, name, tagline, domain left. */
-function HotspotBanner(game, art) {
+function HotspotBanner(game, art, locale, t) {
   const muted = HslHex(art.bgHue, 20, 78)
-  return `<!doctype html><html><head><style>${BASE_CSS}
+  const fam = FontFamilies(locale)
+  return `<!doctype html><html lang="${locale}"><head>${FontLinks(locale)}<style>${BASE_CSS}
+  html, body { font-family: 'DM', ${fam}sans-serif; }
+  .display { font-family: 'SG', ${fam}sans-serif; }
   .col { position:absolute; left:0; top:0; width:660px; height:100%; padding:64px 0 60px 72px; display:flex; flex-direction:column; justify-content:space-between; }
   </style></head><body>
   <img src="${svgData(SceneSvg(art))}" style="position:absolute;inset:0;width:1200px;height:630px">
@@ -272,11 +292,11 @@ function HotspotBanner(game, art) {
     </div>
     <div>
       <h1 class="display" style="font-size:${game.title.length > 10 ? 84 : 100}px;line-height:1;white-space:nowrap">${game.title}</h1>
-      <p style="margin-top:22px;font-size:40px;line-height:1.2;font-weight:500;text-wrap:balance;color:${art.accentText ?? art.accent}">${art.tagline}</p>
+      <p style="margin-top:22px;font-size:40px;line-height:1.2;font-weight:500;text-wrap:balance;color:${art.accentText ?? art.accent}">${t.meta.bannerTaglines[game.slug]}</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;font-size:26px;color:${muted}">
       <span style="color:#fff;font-size:30px">${art.domain}</span>
-      <span>Free, open source, plays in your browser</span>
+      <span>${t.meta.bannerFree}</span>
     </div>
   </div>
   </body></html>`
@@ -320,12 +340,20 @@ try {
   }
   const games = only.length ? GAMES.filter((g) => only.includes(g.slug)) : GAMES
   if (!only.length) await Banner(SiteBanner(), 'site.jpg')
+  const slugs = Object.keys(HOTSPOT_ART)
+  if (slugs.slice().sort().join() !== [...LOCALIZED_BANNER_SLUGS].sort().join()) throw new Error('HOTSPOT_ART and LOCALIZED_BANNER_SLUGS (src/lib/og.ts) differ')
+  const catalogues = {}
+  for (const l of LOCALES) catalogues[l] = Object.values(await import(pathToFileURL(join(ROOT, `src/i18n/ui/${l}.ts`)).href))[0]
   for (const game of games) {
     const art = HOTSPOT_ART[game.slug]
-    await Banner(art ? HotspotBanner(game, art) : GameBanner(game), `${game.slug}.jpg`)
+    if (!art) { await Banner(GameBanner(game), `${game.slug}.jpg`); continue }
+    for (const l of LOCALES) {
+      if (l !== 'en') await mkdir(join(PUBLIC, 'og', l), { recursive: true })
+      await Banner(HotspotBanner(game, art, l, catalogues[l]), l === 'en' ? `${game.slug}.jpg` : `${l}/${game.slug}.jpg`)
+    }
   }
   await rm(tmp, { recursive: true })
-  console.log(only.length ? `wrote ${games.length} banners` : `wrote icons and ${GAMES.length + 1} banners`)
+  console.log(only.length ? `wrote banners for ${games.length} games` : `wrote icons and banners for ${GAMES.length} games`)
 } finally {
   await browser.close()
 }

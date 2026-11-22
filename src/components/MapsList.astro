@@ -1,6 +1,7 @@
 ---
 import { FaGithub } from 'react-icons/fa6'
 import Layout from '../layouts/Layout.astro'
+import { GameBannerPath } from '../lib/og'
 import PlayButtons from './PlayButtons.astro'
 import type { Game } from '../data/games'
 import { ACCENT } from '../lib/accent'
@@ -44,7 +45,7 @@ function credit(m: MapEntry): string {
   locale={locale}
   title={Fmt(t.meta.mapsTitle, { title: game.title })}
   description={Fmt(ported ? t.meta.mapsDescription : t.meta.mapsDescriptionOwn, { title: game.title })}
-  image={`/og/${game.slug}.jpg`}
+  image={GameBannerPath(game.slug, locale)}
   imageAlt={Fmt(t.meta.ogGameAlt, { title: game.title })}
   jsonLd={[BreadcrumbLd(locale, [[game.title, `/${game.slug}`], [Fmt(t.meta.mapsTitle, { title: game.title }), `/${game.slug}/maps`]])]}
 >

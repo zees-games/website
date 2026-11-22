@@ -4,6 +4,8 @@
 // names, key names, symbols). Run: npm run test:i18n (plain node, no build).
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { LOCALIZED_BANNER_SLUGS } from '../src/lib/og.ts'
 
 const LOCALES = ['es', 'fr', 'de', 'ru', 'nl', 'ja', 'zh', 'pt']
 const root = resolve(import.meta.dirname, '../src/i18n')
@@ -69,9 +71,36 @@ for (const dir of ['ui', 'games', 'controls']) {
   for (const l of LOCALES) walk(l, dir, en, await load(dir, l))
 }
 
+// Generated assets: a share banner per locale for each hotspot game (their
+// text is localized; `npm run brand` draws them), and, when dist/ is built, one
+// install manifest per locale carrying that locale's description, lang and start_url.
+const site = resolve(import.meta.dirname, '..')
+const TAG = { es: 'es', fr: 'fr', de: 'de', ru: 'ru', nl: 'nl', ja: 'ja', zh: 'zh-CN', pt: 'pt' }
+const enUi = await load('ui', 'en')
+for (const slug of LOCALIZED_BANNER_SLUGS) {
+  if (!enUi.meta.bannerTaglines[slug]) bad('en', `ui.meta.bannerTaglines.${slug}`, 'missing')
+  for (const l of LOCALES) if (!existsSync(`${site}/public/og/${l}/${slug}.jpg`)) bad(l, `public/og/${l}/${slug}.jpg`, 'missing (npm run brand)')
+}
+const manifestFile = (l) => `${site}/dist/${l === 'en' ? '' : l + '/'}site.webmanifest`
+if (existsSync(manifestFile('en'))) {
+  const seen = new Set()
+  for (const l of ['en', ...LOCALES]) {
+    if (!existsSync(manifestFile(l))) { bad(l, manifestFile(l), 'manifest missing from dist'); continue }
+    const m = JSON.parse(readFileSync(manifestFile(l), 'utf8'))
+    const ui = await load('ui', l)
+    if (m.description !== ui.meta.siteDescription) bad(l, 'site.webmanifest', 'description is not the locale\'s')
+    if (m.lang !== (TAG[l] ?? 'en')) bad(l, 'site.webmanifest', `lang ${m.lang}`)
+    if (m.start_url !== (l === 'en' ? '/' : `/${l}/`)) bad(l, 'site.webmanifest', `start_url ${m.start_url}`)
+    seen.add(m.description)
+    for (const html of [l === 'en' ? 'index.html' : `${l}/index.html`])
+      if (!readFileSync(`${site}/dist/${html}`, 'utf8').includes(`rel="manifest" href="${l === 'en' ? '' : '/' + l}/site.webmanifest"`)) bad(l, html, 'does not link its locale\'s manifest')
+  }
+  if (seen.size !== 9) bad('all', 'site.webmanifest', 'manifest descriptions are not all different')
+}
+
 if (problems.length) {
   console.error(problems.join('\n'))
   console.error(`\n${problems.length} translation problem(s)`)
   process.exit(1)
 }
-console.log(`i18n parity OK: ui, games, controls x ${LOCALES.length} locales`)
+console.log(`i18n parity OK: ui, games, controls, hotspot banners${existsSync(manifestFile('en')) ? ', manifests' : ' (no dist: manifests unchecked)'} x ${LOCALES.length} locales`)

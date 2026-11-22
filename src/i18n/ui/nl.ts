@@ -25,6 +25,13 @@ export const nl: Messages = {
     bannerAlt: "Banner van Zee's Games: neonkoptekst boven een wireframelandschap",
     ogAlt: "Zee's Games: het neon-Z-logo, de lijst met spellen en screenshots van drie ervan",
     ogGameAlt: "{title} op Zee's Games",
+    bannerFree: "Gratis, open source, speel je in je browser",
+    bannerTaglines: {
+      'prop-hunt': "Verstop je als alles. Jaag op alles.",
+      'playlot': "Samen bouwen, slopen en spelen.",
+      'fatal-contact': "Snelle frags. Geen tweede kans.",
+      'airdrift': "Surf de hellingen. Versla de klok.",
+    },
   },
   nav: {
     skip: 'Naar de inhoud',

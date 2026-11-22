@@ -50,7 +50,7 @@ const base = StripLocale(Astro.url.pathname)
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href={LocalizePath('/site.webmanifest', locale)} />
     <meta name="theme-color" content="#05060f" />
     <meta name="color-scheme" content="dark" />
     <link rel="me" href={GITHUB_ORG} />

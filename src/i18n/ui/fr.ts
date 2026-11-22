@@ -26,6 +26,13 @@ export const fr: Messages = {
     bannerAlt: "Bannière de Zee's Games : titre au néon sur un paysage en fil de fer",
     ogAlt: "Zee's Games : le logo Z au néon, la liste des jeux et les captures d'écran de trois d'entre eux",
     ogGameAlt: "{title} sur Zee's Games",
+    bannerFree: "Gratuit, open source, jouable dans votre navigateur",
+    bannerTaglines: {
+      'prop-hunt': "Cachez-vous en n’importe quoi. Traquez tout.",
+      'playlot': "Construisez, cassez et jouez ensemble.",
+      'fatal-contact': "Des frags rapides. Pas de seconde chance.",
+      'airdrift': "Surfez sur les rampes. Battez le chrono.",
+    },
   },
   nav: {
     skip: 'Aller au contenu',
