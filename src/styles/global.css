@@ -2,6 +2,9 @@
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/dm-sans';
 
+/* The shared consent banner (ads) is styled with utility classes from the package. */
+@source '../../node_modules/@modcommunity/shared/dist/ads';
+
 /*
  * The palette is the banner's: neon cyan and amber over a deep navy, with the
  * violet of its wireframe hills as the third accent. Dark only, on purpose.
@@ -22,6 +25,12 @@
   --color-violet: #9b6bff;
   /* Discord's blurple, only on Discord links. */
   --color-discord: #5865f2;
+
+  /* The names the shared consent banner uses, mapped onto this palette. */
+  --color-border: var(--color-line);
+  --color-surface: var(--color-panel);
+  --color-surface-hover: var(--color-panel-2);
+  --color-foreground: var(--color-text);
 }
 
 @layer base {
@@ -80,3 +89,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* No ads while a game is running: the player dialog is open. */
+body:has(dialog.zg-player[open]) .tmc-ad { display: none; }

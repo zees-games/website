@@ -1,6 +1,7 @@
 ---
 import { FaGithub } from 'react-icons/fa6'
 import Layout from '../layouts/Layout.astro'
+import AdSlot from './AdSlot.astro'
 import { GameBannerPath } from '../lib/og'
 import PlayButtons from './PlayButtons.astro'
 import type { Game } from '../data/games'
@@ -126,6 +127,8 @@ function credit(m: MapEntry): string {
       ))}
     </ul>
     <p id="map-empty" class="hidden py-16 text-center text-muted">{t.maps.none}</p>
+    <!-- Below the list, not between cards: the search and family chips hide cards. -->
+    <AdSlot preset="footer" locale={locale} />
   </div>
 </Layout>
 

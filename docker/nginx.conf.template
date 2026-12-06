@@ -25,6 +25,9 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
+    # The AdSense CSP (report-only), empty while ads are off. Written by the build.
+    include /etc/nginx/ads-csp.conf;
+
     # The Umami snippet, or nothing (written at start by 40-umami.sh).
     include /etc/nginx/umami.conf;
 

@@ -23,6 +23,19 @@ PUBLIC_FACEBOOK_URL=https://www.facebook.com/zeesgames
 UMAMI_SRC=https://visitor.modcommunity.net/script.js
 UMAMI_WEBSITE_ID=
 
+# Google AdSense, OFF by default: with PUBLIC_ADSENSE_CLIENT unset (or not a real
+# ca-pub-<digits> id) no ad, no banner and no Google script is rendered and
+# /ads.txt is absent. The value below is a placeholder and does not validate.
+# Inlined at build like every PUBLIC_* value; see docs/ads.md.
+PUBLIC_ADSENSE_CLIENT=
+# Slot ids per placement: list-row, in-article, end-of-content, footer.
+# `list-row=123...,footer=456...` or JSON. A placement without an id stays empty.
+PUBLIC_ADSENSE_SLOTS=
+# Optional: PUBLIC_ADSENSE_MAX_PER_PAGE (3, 0 = unlimited), PUBLIC_ADSENSE_LIST_EVERY
+# (8, 0 = never), PUBLIC_ADSENSE_TEST (1 = Google test ads),
+# PUBLIC_ADSENSE_WAIT_FOR_CONSENT (1 = no script before a consent choice),
+# PUBLIC_ADSENSE_DENY_PATHS, PUBLIC_ADSENSE_COOKIE_DOMAIN, PUBLIC_ADSENSE_ROOT_MARGIN.
+
 # Play Solo, read when the container starts (and by `npm run dev`). Never
 # PUBLIC_: the token is a secret. nginx proxies /api/play/<slug> to TMC's hotspot
 # API with it, which answers the game's browser build to frame. The token is

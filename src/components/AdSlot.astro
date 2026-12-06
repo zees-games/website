@@ -1,0 +1,22 @@
+---
+/*
+ * One ad slot (docs/ads.md). Renders nothing when ads are off or the page may
+ * not show them. The wrapper reserves its height and carries the localised
+ * "Advertisement" label. `full` spans every column of a grid it sits in.
+ */
+import type { AdPresetName } from '@modcommunity/shared/ads/core'
+import { ADS, SlotHtml } from '../lib/ads'
+import { UseI18n } from '../i18n'
+import type { Locale } from '../i18n/config'
+
+interface Props {
+  preset: AdPresetName
+  locale: Locale
+  full?: boolean
+}
+const { preset, locale, full = false } = Astro.props
+const { t } = UseI18n(locale)
+const html = SlotHtml(ADS, Astro.url.pathname, preset, t.ads.label)
+---
+
+{html && (full ? <div class="col-span-full" set:html={html} /> : <Fragment set:html={html} />)}

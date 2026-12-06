@@ -2,6 +2,8 @@ import type { Messages } from './en'
 
 export const pt: Messages = {
   meta: {
+    privacyTitle: "Privacidade e cookies",
+    privacyDescription: "Como o Zee's Games trata as estatísticas, os cookies de publicidade e a sua escolha de consentimento.",
     siteTitle: "Zee's Games: jogos multijogador gratuitos de código aberto com Godot",
     siteDescription:
       "Jogos multijogador de código aberto feitos com Godot na plataforma da The Modding Community: deathmatch, surf, bhop, sandbox, minijogos e mais.",
@@ -49,6 +51,7 @@ export const pt: Messages = {
     language: 'Idioma',
   },
   footer: {
+    privacy: "Privacidade e cookies",
     blurb:
       'Jogos multijogador de código aberto criados com Godot, alojados e jogados na plataforma de jogos da {tmc}. Começaram como demonstrações do que a plataforma consegue fazer e são feitos por diversão.',
     tmc: 'The Modding Community',
@@ -340,6 +343,28 @@ export const pt: Messages = {
       ],
       aLot: 'muito',
     },
+  },
+  ads: {
+    label: "Publicidade",
+    consentLabel: "Consentimento de cookies",
+    consentText: "Usamos cookies para mostrar e medir anúncios. Pode aceitar anúncios personalizados ou mantê-los não personalizados.",
+    accept: "Aceitar",
+    reject: "Recusar",
+    privacy: "Privacidade e cookies",
+  },
+  privacy: {
+    title: "Privacidade e cookies",
+    intro: "O que este site recolhe, o que a publicidade acrescenta e como dizer não.",
+    analyticsTitle: "Estatísticas",
+    analytics: "Contamos as visitas e os botões usados com o Umami, uma ferramenta de análise focada na privacidade. Os eventos levam identificadores, como o nome de um jogo, nunca o seu nome, e-mail ou algo que escreva.",
+    adsTitle: "Publicidade",
+    ads: "Algumas páginas podem mostrar anúncios do Google AdSense. O Google e os seus parceiros podem usar cookies e tecnologias semelhantes para apresentar e medir anúncios e, se permitir, personalizá-los. Os anúncios são identificados, nunca aparecem dentro de um jogo em curso e não surgem em todas as páginas.",
+    consentTitle: "O seu consentimento",
+    consent: "Até escolher, os cookies de publicidade para personalização ficam desativados e só podem aparecer anúncios não personalizados. Aceitar permite anúncios personalizados; Recusar mantém-nos não personalizados. A sua escolha fica guardada num cookie chamado tmc_ads_consent, e um sinal Global Privacy Control ou Não Rastrear do navegador mantém a personalização desativada em ambos os casos.",
+    controlTitle: "Mudar de ideias",
+    control: "Apague os cookies deste site para voltar a ver a pergunta. Também pode gerir a personalização de anúncios do Google na sua conta Google e ler como o Google usa os dados de sites que utilizam os seus serviços.",
+    linkSettings: "Definições de anúncios do Google",
+    linkPartner: "Como o Google usa as informações de sites que utilizam os seus serviços",
   },
   notFound: {
     title: 'A reaparecer noutro lugar',

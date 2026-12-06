@@ -1,6 +1,7 @@
 ---
 import { Asset } from '../../../lib/asset'
 import Layout from '../../../layouts/Layout.astro'
+import AdSlot from '../../../components/AdSlot.astro'
 import {
   Sparkles, Server, SlidersHorizontal, Shuffle, CloudDownload,
   GitBranch, Bot, Globe, Monitor, Smartphone, ArrowRight, Map, Package,
@@ -86,6 +87,8 @@ const SLIDERS = [[72, 'bg-cyan'], [40, 'bg-amber'], [88, 'bg-violet'], [25, 'bg-
         </div>
       </div>
     </section>
+
+    <AdSlot preset="in-article" locale={locale} />
 
     <!-- 3. Your server, your rules -->
     <section class="grid items-center gap-10 md:grid-cols-2">
@@ -192,5 +195,7 @@ const SLIDERS = [[72, 'bg-cyan'], [40, 'bg-amber'], [88, 'bg-violet'], [25, 'bg-
         </div>
       </div>
     </section>
+
+    <AdSlot preset="end-of-content" locale={locale} />
   </div>
 </Layout>

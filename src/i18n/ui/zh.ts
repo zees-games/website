@@ -2,6 +2,8 @@ import type { Messages } from './en'
 
 export const zh: Messages = {
   meta: {
+    privacyTitle: "隐私与 Cookie",
+    privacyDescription: "Zee's Games 如何处理统计数据、广告 Cookie 以及你的同意选择。",
     siteTitle: "Zee's Games：免费开源的 Godot 多人游戏",
     siteDescription:
       "使用 Godot 制作、运行在 The Modding Community 游戏平台上的开源多人游戏：死亡竞赛、Surf 与 Bhop、沙盒、小游戏等。",
@@ -47,6 +49,7 @@ export const zh: Messages = {
     language: "语言",
   },
   footer: {
+    privacy: "隐私与 Cookie",
     blurb:
       "使用 Godot 制作的开源多人游戏，托管并运行在 {tmc} 的游戏平台上。它们最初是平台能力的演示，同时也是为了好玩而做的。",
     tmc: "The Modding Community",
@@ -338,6 +341,28 @@ export const zh: Messages = {
       ],
       aLot: "大量",
     },
+  },
+  ads: {
+    label: "广告",
+    consentLabel: "Cookie 同意",
+    consentText: "我们使用 Cookie 来展示和衡量广告。你可以接受个性化广告，也可以保持不个性化。",
+    accept: "接受",
+    reject: "拒绝",
+    privacy: "隐私与 Cookie",
+  },
+  privacy: {
+    title: "隐私与 Cookie",
+    intro: "本站收集什么、广告会增加什么，以及如何拒绝。",
+    analyticsTitle: "统计分析",
+    analytics: "我们用注重隐私的统计工具 Umami 统计访问量和按钮使用情况。事件只带有游戏名称之类的标识，绝不包含你的姓名、邮箱或你输入的任何内容。",
+    adsTitle: "广告",
+    ads: "部分页面可能展示 Google AdSense 广告。Google 及其合作伙伴可能使用 Cookie 和类似技术来投放和衡量广告，并在你允许时进行个性化。广告带有标注，绝不会出现在正在运行的游戏中，也不是每个页面都有。",
+    consentTitle: "你的同意",
+    consent: "在你做出选择之前，用于个性化的广告 Cookie 保持关闭，只会出现非个性化广告。接受将允许个性化广告；拒绝则保持非个性化。你的选择保存在名为 tmc_ads_consent 的 Cookie 中；浏览器发出 Global Privacy Control 或“请勿跟踪”信号时，无论如何都会关闭个性化。",
+    controlTitle: "改变主意",
+    control: "清除本站的 Cookie 即可再次看到该提示。你也可以在 Google 账号中管理 Google 广告个性化，并了解 Google 如何使用使用其服务的网站的数据。",
+    linkSettings: "Google 广告设置",
+    linkPartner: "Google 如何使用使用其服务的网站的信息",
   },
   notFound: {
     title: "在别处重生",

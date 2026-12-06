@@ -5,6 +5,8 @@ import '../styles/global.css'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import PlayWindow from '../components/PlayWindow.astro'
+import AdsInit from '../components/AdsInit.astro'
+import { ADS, AdsAllowed } from '../lib/ads'
 import { GITHUB_ORG, SITE_URL } from '../lib/site'
 import { Graph, type JsonLd } from '../lib/seo'
 import { UseI18n } from '../i18n'
@@ -34,6 +36,8 @@ const fullTitle = title.includes("Zee's Games") ? title : `${title} · Zee's Gam
 const canonical = new URL(Astro.url.pathname, SITE_URL).href
 const ogImage = new URL(Asset(image), SITE_URL).href
 const base = StripLocale(Astro.url.pathname)
+// Ads are off unless PUBLIC_ADSENSE_CLIENT is set; the 404 and moved pages (noindex) never show them.
+const adsOn = AdsAllowed(ADS, Astro.url.pathname, { noindex: noindex || noAlternates })
 ---
 
 <!doctype html>
@@ -83,5 +87,6 @@ const base = StripLocale(Astro.url.pathname)
     </main>
     <Footer locale={locale} />
     <PlayWindow locale={locale} />
+    {adsOn && <AdsInit locale={locale} />}
   </body>
 </html>

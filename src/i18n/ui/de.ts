@@ -2,6 +2,8 @@ import type { Messages } from './en'
 
 export const de: Messages = {
   meta: {
+    privacyTitle: "Datenschutz und Cookies",
+    privacyDescription: "Wie Zee's Games mit Statistiken, Werbe-Cookies und deiner Einwilligung umgeht.",
     siteTitle: "Zee's Games: Kostenlose Open-Source-Multiplayerspiele mit Godot",
     siteDescription:
       "Open-Source-Multiplayerspiele mit Godot auf der Spieleplattform von The Modding Community: Deathmatch, Surf und Bhop, Sandbox, Minispiele und mehr.",
@@ -49,6 +51,7 @@ export const de: Messages = {
     language: 'Sprache',
   },
   footer: {
+    privacy: "Datenschutz und Cookies",
     blurb:
       'Open-Source-Multiplayerspiele, entwickelt mit Godot, gehostet und gespielt auf der Spieleplattform von {tmc}. Sie begannen als Demos dessen, was die Plattform kann, und sie sind aus Spaß entstanden.',
     tmc: 'The Modding Community',
@@ -340,6 +343,28 @@ export const de: Messages = {
       ],
       aLot: 'sehr viel',
     },
+  },
+  ads: {
+    label: "Werbung",
+    consentLabel: "Cookie-Einwilligung",
+    consentText: "Wir verwenden Cookies, um Anzeigen auszuspielen und zu messen. Du kannst personalisierte Anzeigen zulassen oder sie nicht personalisiert lassen.",
+    accept: "Akzeptieren",
+    reject: "Ablehnen",
+    privacy: "Datenschutz und Cookies",
+  },
+  privacy: {
+    title: "Datenschutz und Cookies",
+    intro: "Was diese Seite erfasst, was Werbung hinzufügt und wie du Nein sagst.",
+    analyticsTitle: "Statistik",
+    analytics: "Wir zählen Besuche und genutzte Schaltflächen mit Umami, einem datenschutzfreundlichen Analysewerkzeug. Ereignisse tragen Kennungen wie einen Spielnamen, niemals deinen Namen, deine E-Mail oder etwas, das du eingibst.",
+    adsTitle: "Werbung",
+    ads: "Manche Seiten zeigen möglicherweise Anzeigen von Google AdSense. Google und seine Partner können Cookies und ähnliche Technologien verwenden, um Anzeigen auszuspielen und zu messen und, wenn du es erlaubst, zu personalisieren. Anzeigen sind gekennzeichnet, erscheinen nie in einem laufenden Spiel und nicht auf jeder Seite.",
+    consentTitle: "Deine Einwilligung",
+    consent: "Bis du dich entscheidest, bleiben Werbe-Cookies zur Personalisierung aus und es erscheinen nur nicht personalisierte Anzeigen. Akzeptieren erlaubt personalisierte Anzeigen; Ablehnen hält sie nicht personalisiert. Deine Wahl wird in einem Cookie namens tmc_ads_consent gespeichert, und ein Global-Privacy-Control- oder Do-Not-Track-Signal des Browsers hält die Personalisierung in beiden Fällen aus.",
+    controlTitle: "Meinung ändern",
+    control: "Lösche die Cookies dieser Seite, um die Frage erneut zu sehen. Du kannst die Anzeigenpersonalisierung von Google auch in deinem Google-Konto verwalten und nachlesen, wie Google Daten von Seiten nutzt, die seine Dienste verwenden.",
+    linkSettings: "Google-Anzeigeneinstellungen",
+    linkPartner: "Wie Google Informationen von Seiten nutzt, die seine Dienste verwenden",
   },
   notFound: {
     title: 'Respawn an anderer Stelle',

@@ -3,6 +3,8 @@ import { Asset } from '../../lib/asset'
 import { FaDiscord, FaGithub } from 'react-icons/fa6'
 import Layout from '../../layouts/Layout.astro'
 import GameCard from '../../components/GameCard.astro'
+import AdSlot from '../../components/AdSlot.astro'
+import { ADS, GridSlotIndexes } from '../../lib/ads'
 import Socials from '../../components/Socials.astro'
 import { GAMES, type GameKind } from '../../data/games'
 import { SERVERS, ServersFor } from '../../data/servers'
@@ -23,6 +25,8 @@ const { t, p, n } = UseI18n(locale)
 const byServer = (kind: GameKind) => GAMES.filter((g) => g.kind === kind).sort((a, b) => Number(ServersFor(b.slug).length > 0) - Number(ServersFor(a.slug).length > 0))
 const full = byServer('game')
 const minis = byServer('minigame')
+// An in-feed ad every few rows of the catalogue (none while ads are off).
+const gridAds = GridSlotIndexes(full.length, ADS)
 const tmcLink = `<a href="${TmcHref('/', locale)}"${EvHtml('tmc_play', { place: 'home' })} class="text-text underline decoration-cyan/50 underline-offset-4 hover:decoration-cyan">${Escape(t.home.tmc)}</a>`
 const gsLink = `<a href="${GAMESPICE_URL}"${EvHtml('gamespice_link', { place: 'home' })} class="font-semibold text-text underline decoration-violet/60 underline-offset-4 hover:decoration-violet">GameSpice</a>`
 const FEATURE_STYLE = [[Server, 'text-cyan'], [Globe, 'text-amber'], [Shuffle, 'text-violet'], [Code2, 'text-cyan']] as const
@@ -84,7 +88,12 @@ const FEATURE_STYLE = [[Server, 'text-cyan'], [Globe, 'text-amber'], [Shuffle, '
       </div>
     </div>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {full.map((g) => <GameCard game={g} locale={locale} place="games" />)}
+      {full.map((g, i) => (
+        <>
+          <GameCard game={g} locale={locale} place="games" />
+          {gridAds.includes(i) && <AdSlot preset="list-row" locale={locale} full />}
+        </>
+      ))}
     </div>
 
     <h2 class="mt-20 text-3xl font-bold sm:text-4xl">{t.home.minigamesTitle}</h2>
@@ -92,6 +101,7 @@ const FEATURE_STYLE = [[Server, 'text-cyan'], [Globe, 'text-amber'], [Shuffle, '
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {minis.map((g) => <GameCard game={g} locale={locale} place="minigames" />)}
     </div>
+    <AdSlot preset="footer" locale={locale} />
   </section>
 
   <!-- Powered by TMC -->

@@ -8,6 +8,7 @@ import MovedPage from '../../../components/MovedPage.astro'
 import GameCard from '../../../components/GameCard.astro'
 import InspirationList from '../../../components/InspirationList.astro'
 import Controls from '../../../components/Controls.astro'
+import AdSlot from '../../../components/AdSlot.astro'
 import { GAMES, type Game } from '../../../data/games'
 import { ACCENT } from '../../../lib/accent'
 import { MapsFor } from '../../../lib/maps'
@@ -108,6 +109,9 @@ const SURFACE_ICON = { roadmap: Route, changelog: History, bugs: Bug }
           )}
         </section>
       )}
+
+      <!-- Below the text (description, how to play, controls, maps), far from the play buttons. -->
+      <AdSlot preset="in-article" locale={locale} />
     </div>
 
     <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
@@ -143,7 +147,9 @@ const SURFACE_ICON = { roadmap: Route, changelog: History, bugs: Bug }
     </aside>
   </div>
 
-  <section class="mx-auto mt-24 max-w-7xl px-4 sm:px-6">
+  <div class="mx-auto mt-12 max-w-7xl px-4 sm:px-6"><AdSlot preset="end-of-content" locale={locale} /></div>
+
+  <section class="mx-auto mt-12 max-w-7xl px-4 sm:px-6">
     <h2 class="text-2xl font-bold">{t.game.moreGames}</h2>
     <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {others.map((o) => <GameCard game={o} locale={locale} place="more" />)}

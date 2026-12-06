@@ -4,7 +4,9 @@ import { loadEnv } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
-import { copyFile, mkdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises'
+import { IsAdsClient } from '@modcommunity/shared/ads/core'
+import { AdsCspConf } from './src/lib/ads-csp'
 import { MovedPagePaths, NginxMovedMap } from './src/lib/redirects'
 
 // Mirrors LOCALES / LANG_TAG in src/i18n/config.ts (English has no prefix).
@@ -73,6 +75,22 @@ export default defineConfig({
           const out = new URL('../dist-nginx/', dir)
           await mkdir(out, { recursive: true })
           await writeFile(new URL('moved.map', out), NginxMovedMap())
+        },
+      },
+    },
+    // The CSP header nginx adds while ads are on (src/lib/ads-csp.ts); an empty
+    // include otherwise, and no ads.txt while off. Copied to /etc/nginx/ads-csp.conf by the Dockerfile.
+    {
+      name: 'ads-csp',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          const out = new URL('../dist-nginx/', dir)
+          await mkdir(out, { recursive: true })
+          const on = IsAdsClient(ENV.PUBLIC_ADSENSE_CLIENT)
+          await writeFile(new URL('ads-csp.conf', out), AdsCspConf(on))
+          // A static build writes the endpoint's 404 body as a file: with ads off
+          // there must be no /ads.txt at all (nginx then answers 404).
+          if (!on) await rm(new URL('ads.txt', dir), { force: true })
         },
       },
     },

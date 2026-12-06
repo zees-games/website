@@ -2,6 +2,8 @@ import type { Messages } from './en'
 
 export const nl: Messages = {
   meta: {
+    privacyTitle: "Privacy en cookies",
+    privacyDescription: "Hoe Zee's Games omgaat met statistieken, advertentiecookies en jouw toestemmingskeuze.",
     siteTitle: "Zee's Games: gratis open source multiplayergames met Godot",
     siteDescription:
       "Open source multiplayergames, gemaakt met Godot, op het platform van The Modding Community: deathmatch, surf, bhop, sandbox, minigames en meer.",
@@ -48,6 +50,7 @@ export const nl: Messages = {
     language: "Taal",
   },
   footer: {
+    privacy: "Privacy en cookies",
     blurb:
       "Open source multiplayergames, gebouwd met Godot en gehost en gespeeld op het gamingplatform van {tmc}. Ze begonnen als demo's van wat het platform kan, en ze zijn voor de lol gemaakt.",
     tmc: "The Modding Community",
@@ -339,6 +342,28 @@ export const nl: Messages = {
       ],
       aLot: "veel",
     },
+  },
+  ads: {
+    label: "Advertentie",
+    consentLabel: "Cookietoestemming",
+    consentText: "We gebruiken cookies om advertenties te tonen en te meten. Je kunt gepersonaliseerde advertenties accepteren of ze niet-gepersonaliseerd houden.",
+    accept: "Accepteren",
+    reject: "Weigeren",
+    privacy: "Privacy en cookies",
+  },
+  privacy: {
+    title: "Privacy en cookies",
+    intro: "Wat deze site verzamelt, wat advertenties toevoegen en hoe je nee zegt.",
+    analyticsTitle: "Statistieken",
+    analytics: "We tellen bezoeken en gebruikte knoppen met Umami, een privacyvriendelijke analysetool. Gebeurtenissen bevatten kenmerken zoals een spelnaam, nooit je naam, e-mail of iets wat je typt.",
+    adsTitle: "Advertenties",
+    ads: "Sommige pagina's tonen mogelijk advertenties van Google AdSense. Google en zijn partners kunnen cookies en vergelijkbare technieken gebruiken om advertenties te tonen en te meten, en ze te personaliseren als je dat toestaat. Advertenties zijn gemarkeerd, verschijnen nooit in een lopend spel en staan niet op elke pagina.",
+    consentTitle: "Jouw toestemming",
+    consent: "Totdat je kiest, blijven advertentiecookies voor personalisatie uit en kunnen alleen niet-gepersonaliseerde advertenties verschijnen. Accepteren staat gepersonaliseerde advertenties toe; Weigeren houdt ze niet-gepersonaliseerd. Je keuze wordt bewaard in een cookie met de naam tmc_ads_consent, en een Global Privacy Control- of Do Not Track-signaal van de browser houdt personalisatie in beide gevallen uit.",
+    controlTitle: "Je keuze wijzigen",
+    control: "Wis de cookies van deze site om de vraag opnieuw te zien. Je kunt de personalisatie van Google-advertenties ook beheren in je Google-account en lezen hoe Google gegevens gebruikt van sites die zijn diensten gebruiken.",
+    linkSettings: "Google-advertentie-instellingen",
+    linkPartner: "Hoe Google informatie gebruikt van sites die zijn diensten gebruiken",
   },
   notFound: {
     title: "Elders respawnen",

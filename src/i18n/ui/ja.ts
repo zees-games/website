@@ -2,6 +2,8 @@ import type { Messages } from './en'
 
 export const ja: Messages = {
   meta: {
+    privacyTitle: "プライバシーとCookie",
+    privacyDescription: "Zee's Gamesが解析、広告Cookie、同意の選択をどのように扱うかを説明します。",
     siteTitle: "Zee's Games：Godot製の無料オープンソース・マルチプレイヤーゲーム",
     siteDescription:
       "Godot で作られ、The Modding Community のゲームプラットフォームで動くオープンソースのマルチプレイヤーゲーム。デスマッチ、サーフ、バニーホップ、サンドボックス、ミニゲームなど。",
@@ -47,6 +49,7 @@ export const ja: Messages = {
     language: "言語",
   },
   footer: {
+    privacy: "プライバシーとCookie",
     blurb:
       "Godot で作られ、{tmc} のゲームプラットフォームでホスト・プレイされるオープンソースのマルチプレイヤーゲーム。プラットフォームの実力を示すデモとして始まりましたが、楽しみのために作っているゲームです。",
     tmc: "The Modding Community",
@@ -338,6 +341,28 @@ export const ja: Messages = {
       ],
       aLot: "とても多くの",
     },
+  },
+  ads: {
+    label: "広告",
+    consentLabel: "Cookieの同意",
+    consentText: "広告の表示と効果測定のためにCookieを使用します。パーソナライズ広告を許可するか、パーソナライズなしのままにするか選べます。",
+    accept: "同意する",
+    reject: "拒否する",
+    privacy: "プライバシーとCookie",
+  },
+  privacy: {
+    title: "プライバシーとCookie",
+    intro: "このサイトが収集する情報、広告で加わるもの、そして断る方法。",
+    analyticsTitle: "アクセス解析",
+    analytics: "プライバシーを重視した解析ツールUmamiで、訪問数とボタンの利用を集計しています。イベントにはゲーム名などの識別子だけが含まれ、お名前、メールアドレス、入力した内容は含まれません。",
+    adsTitle: "広告",
+    ads: "一部のページにはGoogle AdSenseの広告が表示されることがあります。Googleとそのパートナーは、広告の配信と効果測定のため、またお客様が許可した場合は広告のパーソナライズのために、Cookieや類似の技術を使用することがあります。広告にはラベルが付き、プレイ中のゲーム内には表示されず、すべてのページに表示されるわけでもありません。",
+    consentTitle: "同意について",
+    consent: "選択するまで、パーソナライズ用の広告Cookieはオフのままで、パーソナライズなしの広告のみが表示されます。「同意する」でパーソナライズ広告を許可し、「拒否する」でパーソナライズなしのままにします。選択はtmc_ads_consentというCookieに保存され、ブラウザのGlobal Privacy ControlまたはDo Not Trackの信号がある場合は、どちらでもパーソナライズはオフのままです。",
+    controlTitle: "選択を変えたいとき",
+    control: "このサイトのCookieを削除すると、もう一度確認が表示されます。Googleアカウントで広告のパーソナライズを管理したり、Googleのサービスを利用するサイトのデータをGoogleがどう使うかを確認することもできます。",
+    linkSettings: "Google広告設定",
+    linkPartner: "Googleのサービスを利用するサイトの情報をGoogleがどう使うか",
   },
   notFound: {
     title: "別の場所でリスポーン",

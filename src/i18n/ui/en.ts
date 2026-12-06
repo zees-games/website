@@ -12,6 +12,8 @@
  */
 export const en = {
   meta: {
+    privacyTitle: "Privacy and cookies",
+    privacyDescription: "How Zee's Games handles analytics, advertising cookies and your consent choice.",
     siteTitle: "Zee's Games: Free Open Source Godot Multiplayer Games",
     siteDescription:
       "Open source multiplayer games made with Godot and run on The Modding Community's gaming platform: deathmatch, surf and bhop, sandbox, minigames and more.",
@@ -58,6 +60,7 @@ export const en = {
     language: 'Language',
   },
   footer: {
+    privacy: "Privacy and cookies",
     blurb:
       "Open source multiplayer games built with Godot, hosted and played on {tmc}'s gaming platform. They started as demos of what the platform can do, and they are made for fun.",
     tmc: 'The Modding Community',
@@ -346,6 +349,28 @@ export const en = {
       ],
       aLot: 'a lot',
     },
+  },
+  ads: {
+    label: "Advertisement",
+    consentLabel: "Cookie consent",
+    consentText: "We use cookies to show and measure ads. You can accept personalised ads or keep them non-personalised.",
+    accept: "Accept",
+    reject: "Reject",
+    privacy: "Privacy and cookies",
+  },
+  privacy: {
+    title: "Privacy and cookies",
+    intro: "What this site collects, what advertising adds, and how to say no.",
+    analyticsTitle: "Analytics",
+    analytics: "We count visits and which buttons get used with Umami, a privacy-focused analytics tool. Events carry identifiers such as a game name, never your name, email or anything you type.",
+    adsTitle: "Advertising",
+    ads: "Some pages may show ads from Google AdSense. Google and its partners can use cookies and similar technologies to serve and measure ads, and to personalise them if you allow it. Ads are labelled, never appear inside a running game, and are not shown on every page.",
+    consentTitle: "Your consent",
+    consent: "Until you choose, advertising cookies for personalisation stay off and only non-personalised ads can appear. Accept allows personalised ads; Reject keeps them non-personalised. Your choice is stored in a cookie named tmc_ads_consent, and a browser Global Privacy Control or Do Not Track signal keeps personalisation off either way.",
+    controlTitle: "Changing your mind",
+    control: "Clear the cookies for this site to see the question again. You can also manage Google ad personalisation in your Google account and read how Google uses data from sites that use its services.",
+    linkSettings: "Google ad settings",
+    linkPartner: "How Google uses information from sites that use its services",
   },
   notFound: {
     title: 'Respawning elsewhere',

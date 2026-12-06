@@ -37,5 +37,6 @@ RUN rm -rf /usr/share/nginx/html/*
 COPY --from=build /app/dist /usr/share/nginx/html
 # The moved-pages table the build wrote beside dist/ (see nginx.conf.template).
 COPY --from=build /app/dist-nginx/moved.map /etc/nginx/moved.map
+COPY --from=build /app/dist-nginx/ads-csp.conf /etc/nginx/ads-csp.conf
 
 EXPOSE ${INTERNAL_PORT}

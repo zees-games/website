@@ -27,6 +27,7 @@ const tmcLink = `<a href="${TmcHref('/', locale)}"${EvHtml('tmc_play', { place: 
         <li><a href={p('/inspirations')} {...Ev('nav_link', { place: 'footer', to: 'inspirations' })} class="hover:text-cyan">{t.nav.inspirations}</a></li>
         <li><a href={TmcHref('/play', locale)} {...Ev('tmc_play', { place: 'footer' })} class="hover:text-cyan">{t.nav.playOnTmc}</a></li>
         <li><a href={DISCORD_URL} {...Ev('discord', { place: 'footer' })} class="hover:text-cyan">{t.footer.discord}</a></li>
+        <li><a href={p('/privacy')} {...Ev('nav_link', { place: 'footer', to: 'privacy' })} class="hover:text-cyan">{t.footer.privacy}</a></li>
       </ul>
     </div>
     <div>

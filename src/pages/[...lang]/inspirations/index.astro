@@ -2,6 +2,7 @@
 import { Asset } from '../../../lib/asset'
 import InspirationList from '../../../components/InspirationList.astro'
 import Layout from '../../../layouts/Layout.astro'
+import AdSlot from '../../../components/AdSlot.astro'
 import {
   Lightbulb, Cpu, Boxes, Map, Server, History, Ghost, ArrowRight, GitBranch, CircleOff, Sparkles,
 } from 'lucide-react'
@@ -105,6 +106,8 @@ const REVIVED = [['buses_from_hell', 'Buses From Hell', 'text-amber'], ['mg_3k_s
       </div>
     </section>
 
+    <AdSlot preset="in-article" locale={locale} />
+
     <!-- 3. Your server can be anything -->
     <section class="grid items-center gap-10 md:grid-cols-2">
       <div>
@@ -149,5 +152,7 @@ const REVIVED = [['buses_from_hell', 'Buses From Hell', 'text-amber'], ['mg_3k_s
       </div>
       <p class="mt-10 text-xs leading-relaxed text-muted">{I.disclaimer}</p>
     </section>
+
+    <AdSlot preset="end-of-content" locale={locale} />
   </div>
 </Layout>

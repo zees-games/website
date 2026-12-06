@@ -1,0 +1,33 @@
+---
+/* The ad runtime and consent banner. Rendered only on pages that may show ads, so the bundle is not sent elsewhere. */
+import { AdsConfigScriptTag } from '@modcommunity/shared/ads/core'
+import { ADS } from '../lib/ads'
+import AdsConsent from './AdsConsent'
+import { UseI18n } from '../i18n'
+import { LocalizePath, type Locale } from '../i18n/config'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const { t } = UseI18n(locale)
+---
+
+{ADS && <Fragment set:html={AdsConfigScriptTag({ ...ADS, label: t.ads.label })} />}
+{ADS && (
+  <AdsConsent
+    client:idle
+    config={{ ...ADS, label: t.ads.label }}
+    text={t.ads.consentText}
+    acceptLabel={t.ads.accept}
+    rejectLabel={t.ads.reject}
+    privacyHref={LocalizePath('/privacy', locale)}
+    privacyLabel={t.ads.privacy}
+    ariaLabel={t.ads.consentLabel}
+  />
+)}
+
+<script>
+  import { InitAds } from '@modcommunity/shared/ads/core'
+  InitAds()
+</script>
