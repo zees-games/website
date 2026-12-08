@@ -53,10 +53,10 @@ Put a TLS-terminating reverse proxy in front of `BIND_ADDR:BIND_PORT`.
 - `src/data/maps.json`: maps per game, generated from the map repositories by `scripts/gen-maps.py`.
 - `src/data/originals.json`: for each ported map, a screenshot of the original and where it came from.
 
+## Status
+
+This website is still a big work in progress and in active development. A lot already works, but it is not ready for general release or use yet: expect rough edges, crashes and breaking changes. No dates are promised. It is one part of a very large codebase (many GameSpice addons and many games), which is a big part of why things take time to finish and polish.
+
 ## Licence
 
 MIT, except the screenshots of original maps in `public/images/originals/`, which belong to their authors. See [LICENSE](LICENSE).
-
-## Status: work in progress
-
-This website is still a big work in progress and in active development. A lot already works, but it is not ready for general release or use yet: expect rough edges, crashes and breaking changes. No dates are promised. It is one part of a very large codebase (many GameSpice addons and many games), which is a big part of why things take time to finish and polish.
