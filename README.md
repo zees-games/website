@@ -55,7 +55,11 @@ Put a TLS-terminating reverse proxy in front of `BIND_ADDR:BIND_PORT`.
 
 ## Status
 
-This website is still a big work in progress and in active development. A lot already works, but it is not ready for general release or use yet: expect rough edges, crashes and breaking changes. No dates are promised. It is one part of a very large codebase (many GameSpice addons and many games), which is a big part of why things take time to finish and polish.
+- This website is still a big work in progress and in development. A lot of it works, but it is not ready for general release or use yet.
+- [GameSpice](https://gamespice.net) and the games together are now over 1.5 million lines of code as a whole. There is a lot to it, and that is a big part of why things take time.
+- It is developed by one person right now, [gamemann](https://github.com/gamemann).
+- Expect rough edges, crashes and breaking changes.
+- Report problems on the [issue tracker](https://github.com/zees-games/website/issues).
 
 ## Licence
 
